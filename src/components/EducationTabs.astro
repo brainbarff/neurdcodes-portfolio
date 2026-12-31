@@ -1,0 +1,116 @@
+---
+import type { EducationEntry } from '@data/about';
+import type { ResumeCertification, ResumeInvolvement } from '@data/resume';
+
+interface Props {
+  entries: readonly EducationEntry[];
+  certifications?: readonly ResumeCertification[];
+  involvement?: readonly ResumeInvolvement[];
+}
+
+const { entries, certifications = [], involvement = [] } = Astro.props;
+const hasCreds = certifications.length > 0 || involvement.length > 0;
+---
+
+<div class="edu-tabs" data-edu-tabs>
+  <div class="edu-tabs__list" role="tablist" aria-label="Education and credentials" data-edu-tablist>
+    <span class="edu-tabs__indicator" aria-hidden="true" data-edu-indicator></span>
+    {
+      entries.map((entry, idx) => (
+        <button
+          type="button"
+          class="edu-tabs__tab"
+          role="tab"
+          id={`edu-tab-${entry.id}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          aria-controls={`edu-panel-${entry.id}`}
+          tabindex={idx === 0 ? 0 : -1}
+          data-edu-tab={entry.id}
+        >
+          {entry.school}
+        </button>
+      ))
+    }
+    {
+      hasCreds && (
+        <button
+          type="button"
+          class="edu-tabs__tab"
+          role="tab"
+          id="edu-tab-certifications"
+          aria-selected="false"
+          aria-controls="edu-panel-certifications"
+          tabindex={-1}
+          data-edu-tab="certifications"
+        >
+          Certifications
+        </button>
+      )
+    }
+  </div>
+
+  <div class="edu-tabs__panels">
+    {
+      entries.map((entry, idx) => (
+        <div
+          class="edu-tabs__panel"
+          role="tabpanel"
+          id={`edu-panel-${entry.id}`}
+          aria-labelledby={`edu-tab-${entry.id}`}
+          hidden={idx !== 0}
+          data-edu-panel={entry.id}
+        >
+          <h4 class="edu-tabs__heading">
+            <span>{entry.program}</span>{' '}
+            <span class="edu-tabs__school">@ {entry.school}</span>
+          </h4>
+          <p class="edu-tabs__period">
+            {entry.period}
+            {entry.detail ? ` · ${entry.detail}` : ''}
+          </p>
+          <ul class="edu-tabs__bullets">
+            {entry.highlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+
+    {
+      hasCreds && (
+        <div
+          class="edu-tabs__panel"
+          role="tabpanel"
+          id="edu-panel-certifications"
+          aria-labelledby="edu-tab-certifications"
+          hidden
+          data-edu-panel="certifications"
+        >
+          <h4 class="edu-tabs__heading">
+            <span>Training, Awards &amp; Involvement</span>{' '}
+            <span class="edu-tabs__school">@ Oracle · SAP · STI</span>
+          </h4>
+          <p class="edu-tabs__period">2023 – 2025 · Verified credentials &amp; campus involvement</p>
+          <ul class="edu-tabs__bullets">
+            {certifications.map((cert) => (
+              <li>
+                <strong>{cert.title}</strong> ({cert.date}) — {cert.issuer}
+                {cert.detail ? `. ${cert.detail}` : ''}
+              </li>
+            ))}
+            {involvement.map((item) => (
+              <li>
+                <strong>{item.organization}</strong> ({item.date}) — {item.role}.
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</div>
+
+<script>
+  import '@scripts/edu-tabs';
+</script>

@@ -1,0 +1,2 @@
+/* Explicit cascade layer priority: lowest -> highest */
+@layer reset, tokens, base, layout, components, utilities;

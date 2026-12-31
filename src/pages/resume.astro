@@ -1,0 +1,262 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import '@styles/resume.css';
+import { OPTIONAL_CONTACT, SITE } from '@data/site';
+import { EDUCATION, TECH_ARSENAL } from '@data/about';
+import { ACADEMIC_PROJECTS, KENJIS_KITCHEN } from '@data/projects';
+import { RESUME_META } from '@data/resume';
+
+const contactParts = [
+  SITE.location,
+  SITE.phone,
+  OPTIONAL_CONTACT.email,
+  'github.com/brainbarff',
+].filter(Boolean);
+---
+
+<BaseLayout
+  title="Resume"
+  description={`Live Harvard-style resume and academic CV of ${SITE.legalName} (${SITE.alias}), automatically synced with portfolio projects, skills, and education.`}
+>
+  <div class="resume-shell">
+    <!-- Screen-Only Action Toolbar (hidden automatically on Print / Save as PDF) -->
+    <div class="resume-toolbar" data-reveal data-visible="true">
+      <div class="resume-toolbar__left">
+        <a href="/#home" class="lab-back-btn">
+          <span aria-hidden="true">←</span>
+          <span>Back to Portfolio</span>
+        </a>
+        <span class="status-note">
+          <span class="status-note__dot" aria-hidden="true"></span>
+          <span>Live-synced · Resume</span>
+        </span>
+      </div>
+
+      <div class="resume-toolbar__actions">
+        <div class="resume-mode-toggle" role="group" aria-label="Resume detail level">
+          <button
+            type="button"
+            class="resume-mode-btn"
+            data-resume-mode="compact"
+            aria-pressed="true"
+          >
+            Resume
+          </button>
+          <button
+            type="button"
+            class="resume-mode-btn"
+            data-resume-mode="cv"
+            aria-pressed="false"
+          >
+            Extended CV
+          </button>
+        </div>
+
+        <button type="button" class="btn btn--primary" data-print-resume>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9V2h12v7" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span>Download / Print PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Authentic Harvard OCS Format Sheet (prints cleanly as pure white ATS-friendly PDF) -->
+    <article class="harvard-sheet" data-resume-sheet data-mode="compact" aria-label="Harvard-style resume">
+      <header class="harvard-header">
+        <h1 class="harvard-name">{SITE.legalName.toUpperCase()}</h1>
+        <p class="harvard-contact">
+          {contactParts.join('  ·  ')}
+        </p>
+      </header>
+
+      <!-- SUMMARY / OBJECTIVE -->
+      <section class="harvard-section">
+        <h2 class="harvard-section__title">Summary</h2>
+        <p class="harvard-text">{RESUME_META.careerObjective}</p>
+      </section>
+
+      <!-- EDUCATION (Auto-synced from src/data/about.ts) -->
+      <section class="harvard-section">
+        <h2 class="harvard-section__title">Education</h2>
+        <div class="harvard-entries">
+          {
+            EDUCATION.map((edu, idx) => (
+              <div class="harvard-entry">
+                <div class="harvard-entry__row">
+                  <strong class="harvard-entry__primary">{edu.school}</strong>
+                  <span class="harvard-entry__date">{edu.period}</span>
+                </div>
+                <div class="harvard-entry__row">
+                  <em class="harvard-entry__sub">
+                    {edu.program}
+                    {edu.detail ? ` — ${edu.detail}` : ''}
+                  </em>
+                </div>
+                {idx === 0 && (
+                  <p class="harvard-coursework">
+                    <strong>Relevant Coursework:</strong> {RESUME_META.relevantCoursework.join(', ')}.
+                  </p>
+                )}
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- ACADEMIC INTERESTS (Shown in Extended CV mode) -->
+      <section class="harvard-section harvard-cv-only">
+        <h2 class="harvard-section__title">Academic Interests</h2>
+        <p class="harvard-text">{RESUME_META.academicInterests.join(', ')}.</p>
+      </section>
+
+      <!-- PROJECT EXPERIENCE (Auto-synced from src/data/projects.ts) -->
+      <section class="harvard-section">
+        <h2 class="harvard-section__title">Project Experience</h2>
+        <div class="harvard-entries">
+          <!-- Featured Capstone: Kenji's Kitchen -->
+          <div class="harvard-entry">
+            <div class="harvard-entry__row">
+              <strong class="harvard-entry__primary">{KENJIS_KITCHEN.officialTitle}</strong>
+              <span class="harvard-entry__date">{KENJIS_KITCHEN.period}</span>
+            </div>
+            <div class="harvard-entry__row">
+              <em class="harvard-entry__sub">
+                {KENJIS_KITCHEN.myRole} — {KENJIS_KITCHEN.category}, {KENJIS_KITCHEN.institution}
+              </em>
+              <span class="harvard-entry__meta">kenjiskitchen.online</span>
+            </div>
+            <ul class="harvard-bullets">
+              {KENJIS_KITCHEN.resumeBullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Academic & Mini Capstone Projects -->
+          {
+            ACADEMIC_PROJECTS.map((project) => (
+              <div class="harvard-entry">
+                <div class="harvard-entry__row">
+                  <strong class="harvard-entry__primary">{project.title}</strong>
+                  <span class="harvard-entry__date">{project.year}</span>
+                </div>
+                <div class="harvard-entry__row">
+                  <em class="harvard-entry__sub">
+                    {project.role} — {project.category}, {project.institution}
+                  </em>
+                  <span class="harvard-entry__meta">{project.language}</span>
+                </div>
+                <ul class="harvard-bullets">
+                  {project.resumeBullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- TECHNICAL SKILLS (Auto-synced from TECH_ARSENAL in src/data/about.ts) -->
+      <section class="harvard-section">
+        <h2 class="harvard-section__title">Technical Skills</h2>
+        <ul class="harvard-skills">
+          {
+            TECH_ARSENAL.map((category) => (
+              <li>
+                <strong>{category.label}:</strong>{' '}
+                {category.items.map((item) => item.name).join(', ')}
+              </li>
+            ))
+          }
+          {
+            RESUME_META.extendedSkillGroups.map((group) => (
+              <li class="harvard-cv-only">
+                <strong>{group.label}:</strong> {group.items.join(', ')}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- CERTIFICATIONS & TRAINING -->
+      <section class="harvard-section">
+        <h2 class="harvard-section__title">Certifications &amp; Training</h2>
+        <div class="harvard-entries harvard-entries--tight">
+          {
+            RESUME_META.certifications.map((cert) => (
+              <div class="harvard-entry">
+                <div class="harvard-entry__row">
+                  <span class="harvard-text">
+                    <strong>{cert.title}</strong> — {cert.issuer}
+                    {cert.detail ? ` (${cert.detail})` : ''}
+                  </span>
+                  <span class="harvard-entry__date">{cert.date}</span>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- INVOLVEMENT & AVAILABILITY -->
+      <section class="harvard-section">
+        <h2 class="harvard-section__title">Involvement &amp; Availability</h2>
+        <div class="harvard-entries harvard-entries--tight">
+          {
+            RESUME_META.involvement.map((item) => (
+              <div class="harvard-entry">
+                <div class="harvard-entry__row">
+                  <span class="harvard-text">
+                    <strong>{item.organization}</strong> — {item.role}
+                  </span>
+                  <span class="harvard-entry__date">{item.date}</span>
+                </div>
+              </div>
+            ))
+          }
+          <div class="harvard-entry">
+            <p class="harvard-text">
+              <strong>Professional Skills:</strong> {RESUME_META.professionalSkills.join(', ')}.
+            </p>
+          </div>
+          <div class="harvard-entry">
+            <p class="harvard-text">
+              <strong>OJT Availability:</strong> {RESUME_META.ojtAvailability} · References available upon request.
+            </p>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <p class="resume-footnote">
+      Tip: Click <strong>Download / Print PDF</strong> and choose <strong>Save as PDF</strong> with margins set to Default/None — site chrome and dark styles are automatically stripped for a clean PDF document.
+    </p>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var printBtn = document.querySelector('[data-print-resume]');
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      var sheet = document.querySelector('[data-resume-sheet]');
+      var modeBtns = document.querySelectorAll('[data-resume-mode]');
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-resume-mode') || 'compact';
+          if (sheet) sheet.setAttribute('data-mode', mode);
+          modeBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b.getAttribute('data-resume-mode') === mode ? 'true' : 'false');
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,76 @@
+---
+import { LAB_NAV_ITEM, NAV_ITEMS, SITE } from '@data/site';
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isHome = currentPath === '/';
+const isLab = currentPath === '/lab';
+
+function getInitialCurrent(id: string): 'page' | 'location' | undefined {
+  if (isHome) {
+    return id === 'home' ? 'location' : undefined;
+  }
+  return undefined;
+}
+---
+
+<header class="site-header">
+  <div class="page-frame site-header__inner">
+    <a
+      href="/#home"
+      class="brand-lockup site-header__brand"
+      aria-label={`${SITE.fullName} (${SITE.alias}) — Home`}
+    >
+      <span class="brand-lockup__alias">{SITE.alias}</span>
+      <span class="brand-lockup__divider" aria-hidden="true">/</span>
+      <span class="brand-lockup__name">{SITE.shortName}</span>
+    </a>
+
+    <nav class="primary-nav site-header__nav" aria-label="Primary">
+      <ul data-nav-list>
+        <li class="primary-nav__indicator" aria-hidden="true" data-nav-indicator></li>
+        {
+          NAV_ITEMS.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="primary-nav__link"
+                data-nav-chapter={item.id}
+                aria-current={getInitialCurrent(item.id)}
+              >
+                <span>{item.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <button
+        type="button"
+        class="gate-trigger-btn"
+        data-summon-gatekeeper
+        aria-label="Summon CRT Gatekeeper"
+        title="Summon CRT Gatekeeper (Screen Shatter)"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="4" width="19" height="14" rx="2.5" />
+          <path d="M8 20h8M12 18v2" />
+          <path d="M7.5 9.5l2.5 2-2.5 2M12.5 13.5h3.5" />
+        </svg>
+      </button>
+
+      <a
+        href={LAB_NAV_ITEM.href}
+        class="lab-btn"
+        aria-current={isLab ? 'page' : undefined}
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 3h6M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3" />
+          <path d="M8.5 14.5h7" />
+        </svg>
+        <span>{LAB_NAV_ITEM.label}</span>
+      </a>
+    </div>
+  </div>
+</header>

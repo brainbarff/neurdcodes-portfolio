@@ -1,0 +1,279 @@
+@layer components {
+  /* =========================================================
+     LIVE HARVARD-STYLE RESUME PAGE (/resume + @media print)
+     ========================================================= */
+  .resume-shell {
+    display: grid;
+    gap: var(--space-5);
+    max-inline-size: 56rem;
+    margin-inline: auto;
+  }
+
+  .resume-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background-color: var(--surface-elevated);
+    box-shadow: var(--plate-shadow);
+  }
+
+  .resume-toolbar__left,
+  .resume-toolbar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .resume-mode-toggle {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 9px;
+    background-color: var(--surface-page);
+    gap: 2px;
+  }
+
+  .resume-mode-btn {
+    padding: 0.32rem 0.65rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      color: var(--ink-primary);
+    }
+
+    &[aria-pressed="true"] {
+      background-color: var(--surface-elevated);
+      color: var(--accent-text);
+      box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent-signal) 45%, var(--border-subtle));
+    }
+  }
+
+  .harvard-sheet {
+    background-color: #ffffff;
+    color: #000000;
+    border-radius: 6px;
+    padding: clamp(1.5rem, 4.5vw, 3.1rem) clamp(1.25rem, 5vw, 3.5rem);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    font-family: Calibri, 'Carlito', 'Segoe UI', Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.38;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .harvard-sheet[data-mode="compact"] .harvard-cv-only {
+    display: none;
+  }
+
+  .harvard-header {
+    text-align: center;
+    padding-block-end: 0.45rem;
+    border-block-end: 1.5px solid #000000;
+  }
+
+  .harvard-name {
+    font-family: Calibri, 'Carlito', 'Segoe UI', Arial, sans-serif;
+    font-size: 16pt;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #000000;
+    line-height: 1.2;
+    margin-block-end: 0.25rem;
+  }
+
+  .harvard-contact {
+    font-size: 11pt;
+    color: #000000;
+    max-inline-size: none;
+  }
+
+  .harvard-section {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .harvard-section__title {
+    font-family: Calibri, 'Carlito', 'Segoe UI', Arial, sans-serif;
+    font-size: 11pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #000000;
+    padding-block-end: 0.14rem;
+    border-block-end: 1px solid #000000;
+    line-height: 1.2;
+  }
+
+  .harvard-entries {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .harvard-entries--tight {
+    gap: 0.28rem;
+  }
+
+  .harvard-entry {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .harvard-entry__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.12rem 1rem;
+  }
+
+  .harvard-entry__primary {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #000000;
+  }
+
+  .harvard-entry__sub {
+    font-style: italic;
+    color: #000000;
+    font-size: 11pt;
+  }
+
+  .harvard-entry__date,
+  .harvard-entry__meta {
+    font-size: 11pt;
+    color: #000000;
+    white-space: nowrap;
+  }
+
+  .harvard-text,
+  .harvard-coursework {
+    color: #000000;
+    font-size: 11pt;
+    line-height: 1.38;
+    max-inline-size: none;
+
+    & strong {
+      color: #000000;
+      font-weight: 700;
+    }
+  }
+
+  .harvard-coursework {
+    margin-block-start: 0.1rem;
+  }
+
+  .harvard-bullets {
+    margin-block-start: 0.14rem;
+    padding-inline-start: 1.2rem;
+    display: grid;
+    gap: 0.14rem;
+  }
+
+  .harvard-bullets li {
+    color: #000000;
+    font-size: 11pt;
+    line-height: 1.36;
+  }
+
+  .harvard-skills {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.18rem;
+  }
+
+  .harvard-skills li {
+    color: #000000;
+    font-size: 11pt;
+    line-height: 1.38;
+
+    & strong {
+      color: #000000;
+      font-weight: 700;
+    }
+  }
+
+  .resume-footnote {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+    text-align: center;
+    max-inline-size: 62ch;
+    margin-inline: auto;
+
+    & strong {
+      color: var(--ink-secondary);
+    }
+  }
+
+  @page {
+    size: letter;
+    margin: 0.42in 0.52in;
+  }
+
+  @media print {
+    html,
+    body {
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #000000 !important;
+      min-block-size: auto !important;
+    }
+
+    .site-header,
+    .site-footer,
+    .left-rail,
+    .right-rail-email,
+    .side-scroll-track,
+    .resume-toolbar,
+    .resume-footnote,
+    #accent-preview-bar,
+    .crt-gate,
+    .crt-shatter {
+      display: none !important;
+    }
+
+    .page-main {
+      padding: 0 !important;
+    }
+
+    .page-frame,
+    .resume-shell {
+      inline-size: 100% !important;
+      max-inline-size: none !important;
+      margin: 0 !important;
+    }
+
+    .harvard-sheet {
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      font-family: Calibri, 'Carlito', 'Segoe UI', Arial, sans-serif !important;
+      font-size: 11pt !important;
+      color: #000000 !important;
+      line-height: 1.32 !important;
+      gap: 0.6rem !important;
+    }
+
+    .harvard-entry,
+    .harvard-section {
+      break-inside: avoid;
+    }
+  }
+
+}

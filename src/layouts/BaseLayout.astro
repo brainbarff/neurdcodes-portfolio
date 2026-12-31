@@ -1,0 +1,360 @@
+---
+import '@fontsource/space-grotesk/latin-400.css';
+import '@fontsource/space-grotesk/latin-500.css';
+import '@fontsource/space-grotesk/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+
+import '@styles/layers.css';
+import '@styles/tokens.css';
+import '@styles/base.css';
+import '@styles/layout.css';
+import '@styles/shared.css';
+
+import SiteHeader from '@components/SiteHeader.astro';
+import SiteFooter from '@components/SiteFooter.astro';
+import CrtGatekeeper from '@components/CrtGatekeeper.astro';
+import CommandPalette from '@components/CommandPalette.astro';
+import SocialLinks from '@components/SocialLinks.astro';
+import { OPTIONAL_CONTACT, SITE, SOCIAL_LINKS } from '@data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = SITE.description } = Astro.props;
+const fullTitle = title === SITE.fullName ? `${SITE.fullName} (${SITE.alias})` : `${title} | ${SITE.fullName}`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const ogImageUrl = new URL('/og-image.png', Astro.site);
+const siteRoot = new URL('/', Astro.site).href;
+const isHomePage = Astro.url.pathname.replace(/\/+$/, '') === '';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${siteRoot}#person`,
+      name: SITE.legalName,
+      alternateName: [SITE.fullName, SITE.alias],
+      url: siteRoot,
+      image: ogImageUrl.href,
+      jobTitle: 'Aspiring Software Engineer',
+      description: SITE.description,
+      email: OPTIONAL_CONTACT.email ? `mailto:${OPTIONAL_CONTACT.email}` : undefined,
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: SITE.school,
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Rodriguez',
+        addressRegion: 'Rizal',
+        addressCountry: 'PH',
+      },
+      sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.discord],
+      knowsAbout: [
+        'Backend Development',
+        'Software Engineering',
+        'PHP',
+        'TypeScript',
+        'JavaScript',
+        'Java',
+        'MySQL',
+        'PostgreSQL',
+        'Relational Database Design',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteRoot}#website`,
+      url: siteRoot,
+      name: `${SITE.fullName} (${SITE.alias})`,
+      description: SITE.description,
+      publisher: { '@id': `${siteRoot}#person` },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=8" />
+
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Ensure main above-the-fold content is parsed before cross-document view transitions animate -->
+    <link rel="expect" href="#main-content" blocking="render" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${SITE.fullName} (${SITE.alias})`} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.fullName} (${SITE.alias}) — Aspiring Software Engineer Portfolio`} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="site-shell">
+      <SiteHeader />
+      <main id="main-content" class="page-main" tabindex="-1">
+        <div class="page-frame">
+          <slot />
+        </div>
+      </main>
+      <SiteFooter />
+    </div>
+
+    <CrtGatekeeper />
+    <CommandPalette />
+
+    <!-- Bottom-Right Vertical Email Rail (mirrors bottom-left social rail) -->
+    {
+      OPTIONAL_CONTACT.email && (
+        <aside class="right-rail-email" aria-label="Direct email">
+          <a href={`mailto:${OPTIONAL_CONTACT.email}`} class="left-rail__email">
+            {OPTIONAL_CONTACT.email}
+          </a>
+          <span class="left-rail__line" aria-hidden="true"></span>
+        </aside>
+      )
+    }
+
+    <!-- Bottom-Left Fixed Social Rail -->
+    <aside class="left-rail" aria-label="Social links">
+      <SocialLinks variant="rail" />
+      <span class="left-rail__line" aria-hidden="true"></span>
+    </aside>
+
+    <nav class="side-scroll-track" data-scroll-track aria-label="Section progress">
+      <div class="side-scroll-track__rail" aria-hidden="true">
+        <div class="side-scroll-track__wake"></div>
+      </div>
+
+      {
+        isHomePage && (
+          <div class="side-scroll-track__checkpoints" data-scroll-checkpoints>
+            <!-- 10m Sunlight Zone: Reef Fish -->
+            <a href="/#home" class="scroll-checkpoint" data-checkpoint="home" style="--cp-pos: 0">
+              <span class="scroll-checkpoint__label">Home · 10m · Reef Fish</span>
+              <svg class="scroll-checkpoint__bait scroll-checkpoint__bait--fish" viewBox="0 0 24 24" width="20" height="20" fill="var(--surface-page)" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                <path d="M4.5 12 L1.8 8.4 L3.2 12 L1.8 15.6 Z" />
+                <path d="M4.5 12 C8 6.8 15.5 7 21.2 12 C15.5 17 8 17.2 4.5 12 Z" />
+                <path d="M10.5 8.5 L12.5 5.6 L14.2 8.7" fill="none" />
+                <circle cx="17" cy="11.2" r="0.85" fill="currentColor" stroke="none" />
+              </svg>
+              <span class="scroll-checkpoint__remnant" aria-hidden="true"></span>
+              <span class="scroll-checkpoint__burst" data-burst aria-hidden="true"></span>
+            </a>
+
+            <!-- 60m Shelf / Reef Floor: Spotted Stingray -->
+            <a href="/#about" class="scroll-checkpoint" data-checkpoint="about" style="--cp-pos: 0.3">
+              <span class="scroll-checkpoint__label">About · 60m · Stingray</span>
+              <svg class="scroll-checkpoint__bait scroll-checkpoint__bait--ray" viewBox="0 0 24 24" width="22" height="22" fill="var(--surface-page)" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 3.4 C15.2 6.4 20.5 9.4 21.2 12.2 C18 13.6 15 15.2 13.2 16.4 L12 15.4 L10.8 16.4 C9 15.2 6 13.6 2.8 12.2 C3.5 9.4 8.8 6.4 12 3.4 Z" />
+                <path d="M12 15.8 C12.3 18.4 11.7 20.4 12 22.6" fill="none" />
+                <circle cx="10.2" cy="9.2" r="0.7" fill="currentColor" stroke="none" />
+                <circle cx="13.8" cy="9.2" r="0.7" fill="currentColor" stroke="none" />
+              </svg>
+              <span class="scroll-checkpoint__remnant" aria-hidden="true"></span>
+              <span class="scroll-checkpoint__burst" data-burst aria-hidden="true"></span>
+            </a>
+
+            <!-- 400m Twilight Zone: Deep-Sea Squid -->
+            <a href="/#projects" class="scroll-checkpoint" data-checkpoint="projects" style="--cp-pos: 0.65">
+              <span class="scroll-checkpoint__label">Projects · 400m · Deep Squid</span>
+              <svg class="scroll-checkpoint__bait scroll-checkpoint__bait--squid" viewBox="0 0 24 24" width="22" height="22" fill="var(--surface-page)" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 2.2 L16.8 7.4 L14.4 9.2 L14 14.2 L10 14.2 L9.6 9.2 L7.2 7.4 Z" />
+                <path d="M10.2 14.2 C9 17.4 7.2 19.6 7.4 22" fill="none" />
+                <path d="M11.3 14.2 C11.1 17.8 10.4 20 10.7 22.2" fill="none" />
+                <path d="M12.7 14.2 C12.9 17.8 13.6 20 13.3 22.2" fill="none" />
+                <path d="M13.8 14.2 C15 17.4 16.8 19.6 16.6 22" fill="none" />
+                <circle cx="10.7" cy="12.2" r="0.7" fill="currentColor" stroke="none" />
+                <circle cx="13.3" cy="12.2" r="0.7" fill="currentColor" stroke="none" />
+              </svg>
+              <span class="scroll-checkpoint__remnant" aria-hidden="true"></span>
+              <span class="scroll-checkpoint__burst" data-burst aria-hidden="true"></span>
+            </a>
+
+            <!-- 1,200m Midnight Abyssal Zone: Abyssal Anglerfish -->
+            <a href="/#contact" class="scroll-checkpoint" data-checkpoint="contact" style="--cp-pos: 1">
+              <span class="scroll-checkpoint__label">Contact · 1,200m · Anglerfish</span>
+              <svg class="scroll-checkpoint__bait scroll-checkpoint__bait--angler" viewBox="0 0 24 24" width="22" height="22" fill="var(--surface-page)" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                <!-- Bioluminescent dorsal lure (illicium + glowing esca bulb) -->
+                <path d="M12.6 8.2 C14 3.4 18.4 3 20 6.2" fill="none" />
+                <circle cx="20.4" cy="6.8" r="1.25" fill="currentColor" stroke="none" />
+                <!-- Tail fin -->
+                <path d="M5.4 13.8 L2 10.8 L3.2 13.8 L2 16.8 Z" />
+                <!-- Bulbous abyssal body & fierce gaping underbite jaw -->
+                <path d="M5.4 13.8 C6.4 9.2 10.4 7.6 14.6 8.8 C16.6 9.4 17.8 10.6 18.4 12.2 L14.4 13.4 L19.2 15.2 C17.8 18.2 14.2 19.6 10.4 19 C7.6 18.4 6 16.6 5.4 13.8 Z" />
+                <!-- Tiny fang ticks & eye -->
+                <path d="M15.4 13.8 L16.1 12.6 M17.1 14.4 L17.9 13.1" fill="none" stroke-width="1.1" />
+                <circle cx="13.8" cy="10.8" r="0.75" fill="currentColor" stroke="none" />
+              </svg>
+              <span class="scroll-checkpoint__remnant" aria-hidden="true"></span>
+              <span class="scroll-checkpoint__burst" data-burst aria-hidden="true"></span>
+            </a>
+          </div>
+        )
+      }
+
+      <!-- Seamless Monochrome Outline Great Hammerhead Shark (Sphyrna mokarran) -->
+      <div class="side-scroll-track__shark" data-scroll-shark data-scroll-dir="down" aria-hidden="true">
+        <svg viewBox="0 0 64 96" width="50" height="75" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+          <!-- 1. Seamless Caudal Tail Segment (long sweeping hammerhead crescent fin) -->
+          <g class="shark__tail">
+            <!-- Smooth overlapping dark fill -->
+            <path
+              fill="var(--surface-page)"
+              stroke="none"
+              d="M29.4 30 C29.8 22.5 30.6 16.2 31.1 12.2 C26.2 8.4 19.2 4.8 12.5 2 C19.8 7.8 25.6 12.6 32 14.6 C38.4 12.6 44.2 7.8 51.5 2 C44.8 4.8 37.8 8.4 32.9 12.2 C33.4 16.2 34.2 22.5 34.6 30 Z"
+            />
+            <!-- Continuous outer contour (no horizontal seam across the peduncle) -->
+            <path
+              d="M29.4 29.5 C29.8 22.5 30.6 16.2 31.1 12.2 C26.2 8.4 19.2 4.8 12.5 2 C19.8 7.8 25.6 12.6 32 14.6 C38.4 12.6 44.2 7.8 51.5 2 C44.8 4.8 37.8 8.4 32.9 12.2 C33.4 16.2 34.2 22.5 34.6 29.5"
+            />
+            <!-- Second dorsal finlet ridge -->
+            <path d="M32 18.5 L32 24.5" stroke-width="1.15" opacity="0.55" />
+          </g>
+
+          <!-- 2. Seamless Mid-Body & Pelvic Fins Segment -->
+          <g class="shark__mid">
+            <!-- Pelvic fins -->
+            <path fill="var(--surface-page)" d="M28 34.5 C23.2 33.4 19.2 31 17 28.6 C19.4 34 22.8 37.4 27.6 39.2" />
+            <path fill="var(--surface-page)" d="M36 34.5 C40.8 33.4 44.8 31 47 28.6 C44.6 34 41.2 37.4 36.4 39.2" />
+            <!-- Smooth dark fill bridging tail to anterior torso -->
+            <path
+              fill="var(--surface-page)"
+              stroke="none"
+              d="M29.2 27.5 C26.8 34.2 25.2 42 24.8 50.5 L39.2 50.5 C38.8 42 37.2 34.2 34.8 27.5 Z"
+            />
+            <!-- Open left & right flank contour lines (zero horizontal cut lines!) -->
+            <path d="M29.4 28.5 C26.9 35 25.3 42.2 24.8 49.8" />
+            <path d="M34.6 28.5 C37.1 35 38.7 42.2 39.2 49.8" />
+          </g>
+
+          <!-- 3. Seamless Anterior Torso, Scythe Pectorals & Great Hammerhead Cephalofoil -->
+          <g class="shark__head">
+            <!-- Broad swept falcate pectoral fins -->
+            <path fill="var(--surface-page)" d="M25.2 48.2 C16.6 44.8 8.2 39.8 2.2 35.6 C7.6 45.6 14.8 53.2 25.4 57.6" />
+            <path fill="var(--surface-page)" d="M38.8 48.2 C47.4 44.8 55.8 39.8 61.8 35.6 C56.4 45.6 49.2 53.2 38.6 57.6" />
+            <!-- Seamless dark torso + hammer fill -->
+            <path
+              fill="var(--surface-page)"
+              stroke="none"
+              d="M24.8 47.5 C24.6 55.8 25.4 63.5 27.2 70 C17.5 70.6 10 70.8 8.5 74.5 C7.6 76.8 9.2 79.4 12.6 80.2 C16.8 81.2 21.8 79.6 25.6 79.8 C28.2 80 30 81.4 31.4 81.4 C31.8 81.4 31.8 80.6 32 80.6 C32.2 80.6 32.2 81.4 32.6 81.4 C34 81.4 35.8 80 38.4 79.8 C42.2 79.6 47.2 81.2 51.4 80.2 C54.8 79.4 56.4 76.8 55.5 74.5 C54 70.8 46.5 70.6 36.8 70 C38.6 63.5 39.4 55.8 39.2 47.5 Z"
+            />
+            <!-- Continuous outer contour: left flank -> sculpted cephalofoil -> right flank -->
+            <path
+              d="M24.8 48.5 C24.6 56.2 25.4 63.6 27.2 70 C18.2 70.5 10.2 70.7 8.5 74.5 C7.6 76.8 9.2 79.4 12.6 80.2 C16.8 81.2 21.8 79.6 25.6 79.8 C28.2 80 30 81.4 31.4 81.4 C31.8 81.4 31.8 80.6 32 80.6 C32.2 80.6 32.2 81.4 32.6 81.4 C34 81.4 35.8 80 38.4 79.8 C42.2 79.6 47.2 81.2 51.4 80.2 C54.8 79.4 56.4 76.8 55.5 74.5 C53.8 70.7 45.8 70.5 36.8 70 C38.6 63.6 39.4 56.2 39.2 48.5"
+            />
+            <!-- Sculptural dorsal fin ridge (gives crisp monochrome depth) -->
+            <path d="M32 42.5 C30.8 48.2 30.8 54.6 32 60 C33.2 54.6 33.2 48.2 32 42.5 Z" stroke-width="1.15" opacity="0.6" />
+            <!-- Subtle monochrome gill ticks -->
+            <g stroke-width="1" opacity="0.48">
+              <path d="M26.2 61 L28.2 61.5 M26.5 63.5 L28.4 64 M26.8 66 L28.6 66.5" />
+              <path d="M37.8 61 L35.8 61.5 M37.5 63.5 L35.6 64 M37.2 66 L35.4 66.5" />
+            </g>
+            <!-- Outer hammerhead eye points -->
+            <circle cx="11.2" cy="75.8" r="0.95" fill="currentColor" stroke="none" />
+            <circle cx="52.8" cy="75.8" r="0.95" fill="currentColor" stroke="none" />
+            <!-- Brief chomp jaw-snap crescent (visible only on bite impact) -->
+            <g class="shark__bite-fx" aria-hidden="true">
+              <path d="M23.5 83.2 Q32 90.5 40.5 83.2" stroke="currentColor" stroke-width="1.45" />
+              <path d="M26 84 L28.4 87.2 L30.6 84.6 L32 88 L33.4 84.6 L35.6 87.2 L38 84" stroke="#ef4444" stroke-width="1.25" />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </nav>
+
+    <!-- Live Accent Switcher Bar (collapsible so it never blocks content) -->
+    <div id="accent-preview-bar" class="accent-bar">
+      <span data-accent-label class="accent-bar__label">Accent:</span>
+      <button type="button" class="accent-bar__btn" data-accent="#e4e4e7" data-glow="rgba(228,228,231,0.05)" style="--swatch:#e4e4e7"><span class="accent-bar__swatch"></span>Titanium</button>
+      <button type="button" class="accent-bar__btn" data-accent="#94a3b8" data-glow="rgba(148,163,184,0.055)" style="--swatch:#94a3b8"><span class="accent-bar__swatch"></span>Steel</button>
+      <button type="button" class="accent-bar__btn" data-accent="#b91c1c" data-glow="rgba(185,28,28,0.09)" style="--swatch:#b91c1c"><span class="accent-bar__swatch"></span>Blood</button>
+      <button type="button" class="accent-bar__btn" data-accent="#ef4444" data-glow="rgba(239,68,68,0.06)" style="--swatch:#ef4444"><span class="accent-bar__swatch"></span>Crimson</button>
+      <button type="button" class="accent-bar__btn" data-accent="#4f8ff7" data-glow="rgba(79,143,247,0.065)" style="--swatch:#4f8ff7"><span class="accent-bar__swatch"></span>Cobalt</button>
+      <button type="button" class="accent-bar__btn" data-accent="#8b5cf6" data-glow="rgba(139,92,246,0.065)" style="--swatch:#8b5cf6"><span class="accent-bar__swatch"></span>Purple</button>
+      <button type="button" class="accent-bar__collapse" data-accent-collapse aria-label="Collapse accent bar" title="Collapse accent bar">−</button>
+      <button type="button" class="accent-bar__expand" data-accent-expand hidden aria-label="Open accent switcher" title="Accent switcher"><span data-accent-dot class="accent-bar__swatch"></span><span>Accent</span></button>
+    </div>
+    <script is:inline>
+      (function () {
+        var bar = document.getElementById('accent-preview-bar');
+        if (!bar) return;
+        var buttons = bar.querySelectorAll('button[data-accent]');
+        var collapseBtn = bar.querySelector('[data-accent-collapse]');
+        var expandBtn = bar.querySelector('[data-accent-expand]');
+        var dot = bar.querySelector('[data-accent-dot]');
+
+        function setCollapsed(collapsed, persist) {
+          bar.classList.toggle('is-collapsed', collapsed);
+          if (expandBtn) expandBtn.hidden = !collapsed;
+          if (persist) {
+            try { localStorage.setItem('neurdcodes-accent-collapsed', collapsed ? '1' : '0'); } catch (_e) {}
+          }
+        }
+
+        function apply(hex, glow) {
+          var r = document.documentElement.style;
+          r.setProperty('--accent-signal', hex);
+          r.setProperty('--accent-crimson', hex);
+          r.setProperty('--accent-violet', hex);
+          if (glow) r.setProperty('--hero-glow', glow);
+          if (dot) dot.style.background = hex;
+          buttons.forEach(function (b) {
+            var active = b.getAttribute('data-accent') === hex;
+            b.toggleAttribute('data-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+        }
+        try {
+          var saved = localStorage.getItem('neurdcodes-accent') || localStorage.getItem('brainbarff-accent');
+          if (saved) {
+            var match = bar.querySelector('button[data-accent="' + saved + '"]');
+            if (match) apply(saved, match.getAttribute('data-glow'));
+          }
+          var savedCollapse = localStorage.getItem('neurdcodes-accent-collapsed') || localStorage.getItem('brainbarff-accent-collapsed');
+          if (savedCollapse === '1' || (savedCollapse === null && window.innerWidth < 640)) {
+            setCollapsed(true, false);
+          }
+        } catch (_e) {}
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var hex = btn.getAttribute('data-accent');
+            apply(hex, btn.getAttribute('data-glow'));
+            try { localStorage.setItem('neurdcodes-accent', hex); } catch (_e) {}
+          });
+        });
+        if (collapseBtn) collapseBtn.addEventListener('click', function () { setCollapsed(true, true); });
+        if (expandBtn) expandBtn.addEventListener('click', function () { setCollapsed(false, true); });
+      })();
+    </script>
+
+    <script>
+      import '@scripts/scrollspy';
+      import '@scripts/motion';
+      import '@scripts/cmd-palette';
+      import '@scripts/crt-loader';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,439 @@
+---
+import { SITE } from '@data/site';
+import { PH_ISLAND_PATHS, RODRIGUEZ_PIN } from '@data/ph-map-paths';
+
+const bioLead = `Hello! I'm ${SITE.fullName} (${SITE.alias}), an aspiring Software Engineer and BSIT student at ${SITE.school}. I focus on backend systems, relational databases, and practical web applications—preferring to understand how every system works under the hood rather than taking shortcuts.`;
+const words = bioLead.split(' ');
+---
+
+<div class="ph-story" data-ph-story>
+  <div class="ph-story__sticky">
+    <div class="ph-story__stage">
+      <div class="ph-story__map-wrap">
+        <svg class="ph-story__svg" viewBox="0 0 380 480" role="img" aria-label="Interactive map of the Philippines with official national symbols">
+          <defs>
+            <pattern id="ph-dots" width="2.6" height="2.6" patternUnits="userSpaceOnUse">
+              <circle cx="1.05" cy="1.05" r="0.6" fill="var(--accent-signal)" opacity="0.48" />
+            </pattern>
+          </defs>
+
+          <!-- Real 50m Natural Earth Philippine Archipelago (48 islands) -->
+          <g fill="url(#ph-dots)" stroke="var(--accent-signal)" stroke-width="0.85" stroke-linejoin="round">
+            {PH_ISLAND_PATHS.map((d) => <path d={d} />)}
+          </g>
+
+          <!-- Interactive Regional Labels (clickable & hoverable) -->
+          <g
+            class="ph-symbol ph-region-btn"
+            tabindex="0"
+            role="button"
+            aria-label="Luzon — Island Group"
+            transform="translate(122, 64)"
+            data-symbol-name="Luzon"
+            data-symbol-badge="Island Group · Northern Philippines"
+            data-symbol-origin-label="Location:"
+            data-symbol-origin="Northern & largest island group — home to Metro Manila, Sierra Madre, and Rodriguez, Rizal."
+            data-symbol-represents="One of the three stars on the Philippine flag; the nation's political and economic hub."
+            data-symbol-trivia="Accounts for over half of the Philippines' population and spans the Cordillera highlands to Mayon Volcano."
+          >
+            <rect x="-8" y="-12" width="48" height="17" rx="3" class="ph-region-btn__bg" />
+            <text x="0" y="0" class="ph-feature__region">LUZON</text>
+          </g>
+
+          <g
+            class="ph-symbol ph-region-btn"
+            tabindex="0"
+            role="button"
+            aria-label="Visayas — Island Group"
+            transform="translate(112, 252)"
+            data-symbol-name="Visayas"
+            data-symbol-badge="Island Group · Central Philippines"
+            data-symbol-origin-label="Location:"
+            data-symbol-origin="Central archipelago — Cebu, Panay, Negros, Bohol, Leyte, and Samar."
+            data-symbol-represents="One of the three stars on the flag; celebrated for seafaring heritage, festivals, and Arnis."
+            data-symbol-trivia="Home to Cebu (the oldest city in the Philippines), Bohol's Chocolate Hills, and the Philippine tarsier."
+          >
+            <rect x="-8" y="-12" width="56" height="17" rx="3" class="ph-region-btn__bg" />
+            <text x="0" y="0" class="ph-feature__region">VISAYAS</text>
+          </g>
+
+          <g
+            class="ph-symbol ph-region-btn"
+            tabindex="0"
+            role="button"
+            aria-label="Mindanao — Island Group"
+            transform="translate(208, 454)"
+            data-symbol-name="Mindanao"
+            data-symbol-badge="Island Group · Southern Philippines"
+            data-symbol-origin-label="Location:"
+            data-symbol-origin="Southern island group — Davao, Cagayan de Oro, Zamboanga, and the Sulu Archipelago."
+            data-symbol-represents="One of the three stars on the flag; known as the 'Land of Promise' for its rich biodiversity."
+            data-symbol-trivia="Home to Mount Apo (the Philippines' highest peak at 2,954 m) and the stronghold of the Philippine Eagle."
+          >
+            <rect x="-8" y="-12" width="64" height="17" rx="3" class="ph-region-btn__bg" />
+            <text x="0" y="0" class="ph-feature__region">MINDANAO</text>
+          </g>
+
+          <!-- 1. Official National Tree: Narra (Northern Luzon) -->
+          <g
+            class="ph-symbol"
+            tabindex="0"
+            role="button"
+            aria-label="Narra — National Tree"
+            transform="translate(174, 86)"
+            data-symbol-name="Narra"
+            data-symbol-badge="National Tree · Proc. 652 (1934)"
+            data-symbol-origin="Northern Luzon & Philippine lowland rainforests."
+            data-symbol-represents="Stands for resilience, strength, and enduring Filipino character."
+            data-symbol-trivia="Pterocarpus indicus is prized hardwood that blooms into fragrant yellow flowers for just a single day."
+          >
+            <circle cx="0" cy="0" r="22" fill="transparent" />
+            <!-- Subtle dark canvas behind canopy so crisp scanlines pop cleanly over Luzon -->
+            <ellipse cx="0" cy="-7" rx="18" ry="10.5" fill="var(--surface-page)" fill-opacity="0.72" />
+            <!-- Sleek Architectural Layered Horizontal Canopy Lines (segmented light gaps) -->
+            <g stroke="var(--accent-signal)" stroke-width="1.2" stroke-linecap="round">
+              <line x1="-5" y1="-16.5" x2="5.5" y2="-16.5" opacity="0.75" />
+              <line x1="-10.5" y1="-13.8" x2="-1" y2="-13.8" />
+              <line x1="2" y1="-13.8" x2="10" y2="-13.8" />
+              <line x1="-14.5" y1="-11.1" x2="3.5" y2="-11.1" />
+              <line x1="6.5" y1="-11.1" x2="14" y2="-11.1" />
+              <line x1="-17.5" y1="-8.4" x2="-4" y2="-8.4" />
+              <line x1="-1" y1="-8.4" x2="17" y2="-8.4" />
+              <line x1="-16.5" y1="-5.7" x2="2" y2="-5.7" />
+              <line x1="5" y1="-5.7" x2="16.5" y2="-5.7" />
+              <line x1="-13" y1="-3" x2="-3.5" y2="-3" opacity="0.88" />
+              <line x1="3.5" y1="-3" x2="13" y2="-3" opacity="0.88" />
+              <line x1="-8.5" y1="-0.4" x2="-2.5" y2="-0.4" opacity="0.7" />
+              <line x1="2.5" y1="-0.4" x2="8.5" y2="-0.4" opacity="0.7" />
+            </g>
+            <!-- Architectural Tapered Trunk, Forked Boughs & Buttress Roots -->
+            <g fill="none" stroke="var(--accent-signal)" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M-1.2 0 L-1.2 8.5 C-1.2 11 -3.8 12.6 -7.5 13.4" stroke-width="1.2" />
+              <path d="M1.2 0 L1.2 8.5 C1.2 11 3.8 12.6 7.5 13.4" stroke-width="1.2" />
+              <path d="M0 1 L0 12.2" stroke-width="0.9" opacity="0.65" />
+              <!-- Forked limbs reaching into canopy -->
+              <path d="M-1.2 2.2 L-7.5 -2.8" stroke-width="1.05" />
+              <path d="M1.2 2.2 L7.5 -2.8" stroke-width="1.05" />
+              <path d="M0 -0.5 L0 -5.2" stroke-width="1" />
+              <!-- Clean architectural ground baseline -->
+              <line x1="-9.5" y1="13.8" x2="9.5" y2="13.8" stroke-width="0.85" opacity="0.6" />
+            </g>
+          </g>
+
+          <!-- 2. Official National Flower: Sampaguita (Central & Southern Luzon — Bulacan / Laguna) -->
+          <g
+            class="ph-symbol"
+            tabindex="0"
+            role="button"
+            aria-label="Sampaguita — National Flower"
+            transform="translate(168, 134)"
+            data-symbol-name="Sampaguita"
+            data-symbol-badge="National Flower · Proc. 652 (1934)"
+            data-symbol-origin="Central & Southern Luzon (notably Bulacan and Laguna)."
+            data-symbol-represents="Purity, simplicity, humility, and quiet devotion."
+            data-symbol-trivia="Its star-shaped white blossoms open at dusk and are woven into traditional welcome garlands across the Philippines."
+          >
+            <circle cx="0" cy="0" r="22" fill="transparent" />
+
+            <!-- Veined Leaves & Lower-Right Bud Stem (inspired by Sampaguita cluster) -->
+            <g fill="var(--surface-page)" fill-opacity="0.88" stroke="var(--accent-signal)" stroke-width="1" stroke-linejoin="round">
+              <!-- Upper-right pointed leaf -->
+              <path d="M2 -6 C7.5 -10.5 13 -10 17.5 -8 C14 -3.5 9.5 -1.2 4 -1.5 Z" />
+              <!-- Lower-left broad leaf -->
+              <path d="M-2 3 C-10 3.5 -15 9.5 -14.2 16.8 C-8.2 14.5 -3.5 11.2 -2 5.8 Z" />
+              <!-- Lower-center small leaf -->
+              <path d="M0 7 C-1.5 11.5 1 14.5 5 15.8 C5.6 12.2 4.5 9.2 1.8 6.8 Z" />
+            </g>
+            <!-- Crisp Leaf Ribs -->
+            <g stroke="var(--accent-signal)" stroke-width="0.7" opacity="0.72" stroke-linecap="round">
+              <path d="M4.5 -4.2 L14.5 -7.4" fill="none" />
+              <line x1="8.2" y1="-5.5" x2="11.2" y2="-8.2" />
+              <line x1="10.8" y1="-6.3" x2="13.5" y2="-5.4" />
+              <path d="M-4.5 6.2 L-12.5 14.5" fill="none" />
+              <line x1="-7.2" y1="8.8" x2="-11.2" y2="8.5" />
+              <line x1="-9.5" y1="11.2" x2="-12.8" y2="11.5" />
+            </g>
+            <!-- Lower-right stem + closed Sampaguita bud -->
+            <path d="M4.5 4.2 L9.2 7.5" fill="none" stroke="var(--accent-signal)" stroke-width="1" stroke-linecap="round" />
+            <path
+              d="M8.5 6.2 C11.5 5.2 14.8 7 16 10.6 C12.4 11.2 9.4 9.8 8.2 7.4 Z"
+              fill="var(--surface-page)"
+              fill-opacity="0.92"
+              stroke="var(--accent-signal)"
+              stroke-width="1"
+              stroke-linejoin="round"
+            />
+            <path d="M9.5 7.6 L14.2 9.6" fill="none" stroke="var(--accent-signal)" stroke-width="0.65" opacity="0.7" />
+
+            <!-- Back-Left Small Blossom -->
+            <g transform="translate(-8.2, -1.5) scale(0.72)" fill="var(--surface-page)" fill-opacity="0.92" stroke="var(--accent-signal)" stroke-width="1.25" stroke-linejoin="round">
+              <path d="M0 0 C-4 -2.5 -7 -7.5 -4.2 -10.2 C-1 -11.2 1.8 -6 1 -0.5 Z" />
+              <path d="M0 0 C-5 -1.5 -10 1.2 -9.2 4.8 C-7.5 7.5 -2.8 5.2 0 1 Z" />
+              <path d="M0 0 C-3 4.2 -3.8 9.2 -0.5 9.8 C2.4 9.5 2.5 4.8 0.8 0.5 Z" />
+              <circle cx="0" cy="0" r="1.2" fill="var(--accent-signal)" stroke="none" />
+            </g>
+
+            <!-- Top-Center Overlapping Blossom -->
+            <g transform="translate(-1.5, -7.2) scale(0.84)" fill="var(--surface-page)" fill-opacity="0.94" stroke="var(--accent-signal)" stroke-width="1.15" stroke-linejoin="round">
+              <path d="M0 0 C-4.8 -2 -6.8 -8.2 -4.5 -11.8 C-0.8 -11.5 2.2 -7 0.8 -0.6 Z" />
+              <path d="M0 0 C0 -5.5 3.6 -9.8 7.8 -9.5 C8.8 -5.5 6.4 -1.5 0.6 -0.2 Z" />
+              <path d="M0 0 C-4.5 -3.8 -10.2 -3.5 -11.2 0.8 C-9.5 4.2 -4.2 3.2 -0.4 0.4 Z" />
+              <path d="M0 0 C2.2 -2 7.5 -2.8 9.5 0.5 C8.5 3.8 4 3.5 0.4 0.6 Z" />
+              <circle cx="0" cy="0" r="1.25" fill="var(--accent-signal)" stroke="none" />
+            </g>
+
+            <!-- Foreground Hero 5-Petal Sampaguita Blossom -->
+            <g transform="translate(0.6, 0.8)" fill="var(--surface-page)" fill-opacity="0.96" stroke="var(--accent-signal)" stroke-width="1.05" stroke-linejoin="round">
+              <!-- Upper-left petal -->
+              <path d="M0 0 C-4.5 -2 -6.2 -7.2 -4 -9.4 C-1.2 -9.6 1.5 -5.8 0.4 -0.4 Z" />
+              <!-- Upper-right petal -->
+              <path d="M0 0 C-0.4 -4.8 2.8 -9.6 6.8 -9.4 C8.4 -6.6 6.2 -2.2 0.6 -0.2 Z" />
+              <!-- Right petal -->
+              <path d="M0 0 C3.5 -3.2 9.4 -3.2 11.2 0.4 C10.4 4.2 5.2 4.6 0.4 0.6 Z" />
+              <!-- Bottom petal -->
+              <path d="M0 0 C3.6 2.8 4.4 8.2 1 10.6 C-3 11.2 -5.4 7.8 -3.4 3.4 C-2.4 1.8 -1.2 0.8 0 0 Z" />
+              <!-- Left petal -->
+              <path d="M0 0 C-2.8 -2.8 -8.2 -2.4 -9.2 1.6 C-8.8 5.4 -4.2 5.4 -0.4 0.8 Z" />
+              <!-- Delicate Radiating Petal Creases & Center -->
+              <g stroke="var(--accent-signal)" stroke-width="0.65" opacity="0.6" stroke-linecap="round">
+                <line x1="-0.8" y1="-1.2" x2="-2.6" y2="-5.2" />
+                <line x1="1" y1="-1.2" x2="3.6" y2="-4.8" />
+                <line x1="1.6" y1="0.4" x2="6.2" y2="0.6" />
+                <line x1="0" y1="1.6" x2="-0.6" y2="6.4" />
+                <line x1="-1.6" y1="0.6" x2="-5.4" y2="1.4" />
+              </g>
+              <circle cx="0" cy="0" r="1.45" fill="var(--accent-signal)" stroke="none" />
+              <circle cx="0" cy="0" r="0.55" fill="var(--surface-page)" stroke="none" />
+            </g>
+          </g>
+
+          <!-- 3. Official National Flag (Kawit, Cavite / Southern Tagalog) -->
+          <g
+            class="ph-symbol"
+            tabindex="0"
+            role="button"
+            aria-label="Flag of the Philippines — National Flag"
+            transform="translate(154, 206)"
+            data-symbol-name="Philippine Flag"
+            data-symbol-badge="National Flag · RA 8491"
+            data-symbol-origin="First formally unfurled in Kawit, Cavite (June 12, 1898)."
+            data-symbol-represents="Peace, truth, justice (blue), patriotism and valor (red), and liberty and equality (white triangle)."
+            data-symbol-trivia="The only national flag flipped red-side-up to signify a state of war; its 8 sun rays honor the first provinces to revolt in 1896."
+          >
+            <rect x="-3" y="-3" width="38" height="24" fill="transparent" />
+            <rect x="0" y="0" width="32" height="18" rx="1.2" fill="var(--surface-page)" fill-opacity="0.55" stroke="var(--accent-signal)" stroke-width="1.1" />
+            <path d="M0 0 L13 9 L0 18 Z" fill="none" stroke="var(--accent-signal)" stroke-width="1.05" />
+            <g stroke="var(--accent-signal)" stroke-width="0.9" opacity="0.72">
+              <line x1="13" y1="9" x2="32" y2="9" />
+              <line x1="9" y1="3" x2="31" y2="3" opacity="0.45" />
+              <line x1="11.5" y1="6" x2="31" y2="6" opacity="0.45" />
+              <line x1="11.5" y1="12" x2="31" y2="12" />
+              <line x1="9" y1="15" x2="31" y2="15" />
+            </g>
+            <g transform="translate(4.8, 9)" fill="var(--accent-signal)" stroke="var(--accent-signal)" stroke-width="0.75">
+              <circle cx="0" cy="0" r="1.7" stroke="none" />
+              <line x1="0" y1="-3.4" x2="0" y2="-2.1" />
+              <line x1="0" y1="2.1" x2="0" y2="3.4" />
+              <line x1="-3.4" y1="0" x2="-2.1" y2="0" />
+              <line x1="2.1" y1="0" x2="3.4" y2="0" />
+              <line x1="-2.4" y1="-2.4" x2="-1.5" y2="-1.5" />
+              <line x1="1.5" y1="-1.5" x2="2.4" y2="-2.4" />
+              <line x1="-2.4" y1="2.4" x2="-1.5" y2="1.5" />
+              <line x1="1.5" y1="1.5" x2="2.4" y2="2.4" />
+            </g>
+            <g fill="var(--accent-signal)">
+              <circle cx="2" cy="3" r="0.85" />
+              <circle cx="2" cy="15" r="0.85" />
+              <circle cx="10.2" cy="9" r="0.85" />
+            </g>
+          </g>
+
+          <!-- 4. Official National Martial Art & Sport: Arnis (Central Visayas — Cebu) -->
+          <g
+            class="ph-symbol"
+            tabindex="0"
+            role="button"
+            aria-label="Arnis — National Martial Art and Sport"
+            transform="translate(218, 288)"
+            data-symbol-name="Arnis (Eskrima / Kali)"
+            data-symbol-badge="National Martial Art & Sport · RA 9850 (2009)"
+            data-symbol-origin="Pre-colonial roots across the islands, famously preserved in Cebu & Visayas."
+            data-symbol-represents="Indigenous Filipino discipline, agility, and self-defense heritage."
+            data-symbol-trivia="Unlike many martial arts that teach empty-hand combat first, Arnis starts with rattan sticks (baston) before unarmed flow."
+          >
+            <circle cx="0" cy="0" r="18" fill="transparent" />
+            <path d="M-12 -3 C-14 0 -12 4 -9 6 M12 -3 C14 0 12 4 9 6" fill="none" stroke="var(--accent-signal)" stroke-width="0.75" stroke-dasharray="2 1.5" opacity="0.65" />
+            <g transform="rotate(34)">
+              <rect x="-13" y="-1.3" width="26" height="2.6" rx="1.2" fill="var(--surface-page)" stroke="var(--accent-signal)" stroke-width="1" />
+              <line x1="-8" y1="-1.3" x2="-8" y2="1.3" stroke="var(--accent-signal)" stroke-width="1" />
+              <line x1="-5" y1="-1.3" x2="-5" y2="1.3" stroke="var(--accent-signal)" stroke-width="1" />
+              <line x1="4" y1="-1.3" x2="4" y2="1.3" stroke="var(--accent-signal)" stroke-width="0.9" />
+              <line x1="9" y1="-1.3" x2="9" y2="1.3" stroke="var(--accent-signal)" stroke-width="0.9" />
+            </g>
+            <g transform="rotate(-34)">
+              <rect x="-13" y="-1.3" width="26" height="2.6" rx="1.2" fill="var(--surface-page)" stroke="var(--accent-signal)" stroke-width="1" />
+              <line x1="-9" y1="-1.3" x2="-9" y2="1.3" stroke="var(--accent-signal)" stroke-width="0.9" />
+              <line x1="-4" y1="-1.3" x2="-4" y2="1.3" stroke="var(--accent-signal)" stroke-width="0.9" />
+              <line x1="5" y1="-1.3" x2="5" y2="1.3" stroke="var(--accent-signal)" stroke-width="1" />
+              <line x1="8" y1="-1.3" x2="8" y2="1.3" stroke="var(--accent-signal)" stroke-width="1" />
+            </g>
+          </g>
+
+          <!-- 5. Official National Gem: Philippine South Sea Pearl (Palawan / Sulu Sea) -->
+          <g
+            class="ph-symbol"
+            tabindex="0"
+            role="button"
+            aria-label="South Sea Pearl — National Gem"
+            transform="translate(92, 296)"
+            data-symbol-name="South Sea Pearl"
+            data-symbol-badge="National Gem · Proc. 905 (1996)"
+            data-symbol-origin="Palawan & Sulu Sea marine waters."
+            data-symbol-represents="The Philippines' rich marine heritage as the Pearl of the Orient Seas."
+            data-symbol-trivia="Cultivated from the gold-lipped Pinctada maxima oyster in Palawan and Sulu waters—among the rarest pearls on Earth."
+          >
+            <circle cx="0" cy="0" r="18" fill="transparent" />
+            <path d="M-12 2 C-12 -8 -5 -12 0 -12 C5 -12 12 -8 12 2 L7 5 L-7 5 Z" fill="var(--surface-page)" fill-opacity="0.6" stroke="var(--accent-signal)" stroke-width="1.05" stroke-linejoin="round" />
+            <g stroke="var(--accent-signal)" stroke-width="0.75" opacity="0.65">
+              <line x1="0" y1="4" x2="0" y2="-11.5" />
+              <line x1="-2.5" y1="4" x2="-6.5" y2="-9.5" />
+              <line x1="2.5" y1="4" x2="6.5" y2="-9.5" />
+              <line x1="-5" y1="4" x2="-10.5" y2="-4.5" />
+              <line x1="5" y1="4" x2="10.5" y2="-4.5" />
+            </g>
+            <path d="M-9 5.5 C-5 8.5 5 8.5 9 5.5" fill="none" stroke="var(--accent-signal)" stroke-width="1.05" stroke-linecap="round" />
+            <circle cx="0" cy="1.5" r="3.6" fill="var(--accent-signal)" />
+            <circle cx="-1.1" cy="0.4" r="1" fill="var(--surface-page)" />
+          </g>
+
+          <!-- 6. Official National Bird: Philippine Eagle (Mindanao — Davao) -->
+          <g
+            class="ph-symbol"
+            tabindex="0"
+            role="button"
+            aria-label="Philippine Eagle — National Bird"
+            transform="translate(268, 392)"
+            data-symbol-name="Philippine Eagle"
+            data-symbol-badge="National Bird · Proc. 615 (1995)"
+            data-symbol-origin="Old-growth rainforests of Mindanao (Davao), Samar, Leyte & Luzon."
+            data-symbol-represents="Courage, rarity, and pride in Philippine biodiversity."
+            data-symbol-trivia="Pithecophaga jefferyi is one of the largest eagles in the world, with a 2-meter wingspan and a distinctive shaggy crest."
+          >
+            <circle cx="0" cy="0" r="24" fill="transparent" />
+            <!-- Sculpted Philippine Eagle Head Profile (clean crown crest + razor-hooked beak) -->
+            <path
+              d="M-5.5 -13.5
+                 C-1.5 -11.8 2.5 -10.5 6.8 -8.2
+                 C12.2 -8.2 16.4 -4.8 17.6 1.8
+                 C15.2 -0.6 12.8 -1.4 9.6 -1.2
+                 C11.4 0.2 11 1.8 8.8 2.4
+                 C6.6 2.8 4.4 2.2 2.4 3.2
+                 C0.2 4.4 -1.4 7.4 -3.6 10.6
+                 C-5.2 7.8 -6 5.4 -6 3
+                 C-8.8 5 -11.6 6.8 -14.8 7.8
+                 C-12.8 4.6 -11.6 2 -10.6 -0.2
+                 C-13.6 0.8 -16.4 1.2 -19.2 0.8
+                 C-16 -2.2 -13.4 -4 -10.8 -5.4
+                 C-13.8 -6 -16.6 -7.2 -18.8 -9.6
+                 C-14.8 -9.8 -11.6 -9.4 -8.6 -8.4
+                 C-10.8 -11.2 -12 -13.4 -12.6 -16.2
+                 C-9.4 -14.6 -7.2 -14.2 -5.5 -13.5 Z"
+              fill="var(--surface-page)"
+              fill-opacity="0.92"
+              stroke="var(--accent-signal)"
+              stroke-width="1.15"
+              stroke-linejoin="round"
+            />
+            <!-- Tall Arched Beak Cere, Nostril Slit & Sharp Mouth Seam -->
+            <path
+              d="M6.8 -8.2 C8.2 -5.2 8.2 -2 6.8 0.2"
+              fill="none"
+              stroke="var(--accent-signal)"
+              stroke-width="1"
+              stroke-linecap="round"
+            />
+            <path
+              d="M6.8 -1.2 C10.4 -1.8 13.4 -1.4 15.8 0.4"
+              fill="none"
+              stroke="var(--accent-signal)"
+              stroke-width="0.95"
+              stroke-linecap="round"
+            />
+            <path
+              d="M9.6 -5.4 L11.4 -4.6"
+              fill="none"
+              stroke="var(--accent-signal)"
+              stroke-width="0.9"
+              stroke-linecap="round"
+            />
+            <!-- Sharp Predatory Brow Ridge & Piercing Eye -->
+            <path
+              d="M-1.2 -6.6 L5.6 -5.4"
+              fill="none"
+              stroke="var(--accent-signal)"
+              stroke-width="1.35"
+              stroke-linecap="round"
+            />
+            <path
+              d="M0.6 -4.8 L4.4 -4.2 L2.6 -2.9 Z"
+              fill="var(--accent-signal)"
+            />
+            <!-- Sweeping Crown & Cheek Feather Accent Lines -->
+            <g fill="none" stroke="var(--accent-signal)" stroke-width="0.75" opacity="0.6" stroke-linecap="round">
+              <path d="M-9.8 -11.8 C-6.4 -9.8 -3.4 -8.4 -0.8 -7.4" />
+              <path d="M-11.6 -5.4 C-7.8 -5.2 -4.6 -4 -2 -2.2" />
+              <path d="M-9.6 0.2 C-6.4 0 -3.6 0.8 -1.2 2.2" />
+            </g>
+          </g>
+
+          <!-- Exact Pulsing GPS Pin: Rodriguez (Montalban), Rizal -->
+          <g class="ph-map-pin" transform={`translate(${RODRIGUEZ_PIN.x}, ${RODRIGUEZ_PIN.y})`}>
+            <circle class="ph-map-pin__ring" cx="0" cy="0" r="11" />
+            <circle class="ph-map-pin__ring ph-map-pin__ring--delayed" cx="0" cy="0" r="11" />
+            <circle class="ph-map-pin__core" cx="0" cy="0" r="3.2" />
+          </g>
+
+          <!-- Crisp Coordinate Callout beside Luzon -->
+          <g transform="translate(16, 186)">
+            <text x="0" y="0" class="ph-feature__city">RODRIGUEZ, RIZAL</text>
+            <text x="0" y="13" class="ph-feature__sub">PHILIPPINES · UTC+8</text>
+            <text x="0" y="26" class="ph-feature__sub">14°44'N 121°09'E</text>
+          </g>
+        </svg>
+
+        <!-- Hover / Focus Info Card for National Symbols -->
+        <aside class="ph-symbol-card" data-symbol-card aria-live="polite" hidden>
+          <span class="ph-symbol-card__badge" data-card-badge></span>
+          <h4 class="ph-symbol-card__title" data-card-name></h4>
+          <p class="ph-symbol-card__row">
+            <span class="ph-symbol-card__key" data-card-origin-label>Origin:</span>{' '}
+            <span data-card-origin></span>
+          </p>
+          <p class="ph-symbol-card__row">
+            <span class="ph-symbol-card__key">Represents:</span>{' '}
+            <span data-card-represents></span>
+          </p>
+          <p class="ph-symbol-card__row">
+            <span class="ph-symbol-card__key">Trivia:</span>{' '}
+            <span data-card-trivia></span>
+          </p>
+        </aside>
+      </div>
+
+      <div class="ph-story__copy">
+        <p class="ph-story__text" data-ph-words>
+          {
+            words.map((word) => (
+              <span class="ph-word">{word} </span>
+            ))
+          }
+        </p>
+        <p class="ph-story__hint mono-label">Hover or click any symbol or region to inspect</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import '@scripts/ph-map';
+</script>

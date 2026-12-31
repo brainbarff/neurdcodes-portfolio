@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout title="404 — Not Found" description={`The requested route could not be found on ${SITE.alias}.`}>
+  <section class="not-found-wrap" data-reveal data-visible="true">
+    <div class="plate not-found-plate">
+      <div class="plate__header">
+        <span class="status-note">
+          <span class="status-note__dot" aria-hidden="true"></span>
+          <span>404.sys · Route Not Found</span>
+        </span>
+        <span class="mono-label">DEPTH: UNKNOWN</span>
+      </div>
+
+      <div class="not-found-plate__body">
+        <p class="not-found-plate__code" aria-hidden="true">404</p>
+        <h1>You drifted into uncharted waters.</h1>
+        <p class="not-found-plate__desc">
+          The page you tried to open doesn't exist or has moved. Head back to the surface or jump
+          directly into one of the active routes below.
+        </p>
+
+        <div class="action-row">
+          <a href="/#home" class="btn btn--primary">
+            <span>Return Home</span>
+          </a>
+          <a href="/#projects" class="btn">
+            <span>Projects</span>
+          </a>
+          <a href="/lab" class="btn">
+            <span>Lab</span>
+          </a>
+          <a href="/resume" class="btn">
+            <span>Resume</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

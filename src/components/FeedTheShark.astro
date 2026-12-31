@@ -1,0 +1,95 @@
+---
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? '';
+const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
+---
+
+<aside
+  class="plate shark-aquarium"
+  data-shark-feeder
+  data-supabase-url={supabaseUrl}
+  data-supabase-key={supabaseAnonKey}
+  aria-label="Interactive pixel-art shark aquarium"
+>
+  <canvas
+    class="shark-aquarium__canvas"
+    data-aquarium-canvas
+    aria-hidden="true"
+  ></canvas>
+
+  <div class="shark-aquarium__top">
+    <div class="shark-aquarium__id">
+      <span class="status-note__dot" aria-hidden="true"></span>
+      <button
+        type="button"
+        class="shark-aquarium__name-btn"
+        data-feeder-name-btn
+        title="Click to rename your shark"
+        aria-label="Rename your shark"
+      >
+        <span data-feeder-name>Finley</span>
+        <span class="shark-aquarium__name-edit" aria-hidden="true">✎</span>
+      </button>
+      <input
+        type="text"
+        class="shark-aquarium__name-input"
+        data-feeder-name-input
+        maxlength="18"
+        aria-label="Shark name"
+        hidden
+      />
+      <span class="shark-aquarium__stage" data-feeder-stage>LVL 1 · BABY PUP</span>
+      <span class="shark-aquarium__mode" data-feeder-light title="Synced to Manila time">☀ MNL</span>
+      <span class="shark-aquarium__mode" data-feeder-mode>
+        {supabaseUrl && supabaseAnonKey ? 'GLOBAL' : 'LOCAL'}
+      </span>
+    </div>
+
+    <div class="shark-aquarium__metrics">
+      <span class="shark-aquarium__counter">
+        <strong data-feeder-total>0</strong> meals
+      </span>
+      <button
+        type="button"
+        class="shark-aquarium__reset"
+        data-feeder-pause
+        title="Pause aquarium animation"
+        aria-label="Pause aquarium animation"
+      >
+        ⏸
+      </button>
+      {
+        !(supabaseUrl && supabaseAnonKey) && (
+          <button
+            type="button"
+            class="shark-aquarium__reset"
+            data-feeder-reset
+            title="Restart growth from Baby Pup (local)"
+            aria-label="Restart shark growth from Baby Pup"
+          >
+            ↺
+          </button>
+        )
+      }
+    </div>
+  </div>
+
+  <div class="shark-aquarium__bottom">
+    <div class="shark-aquarium__status-wrap">
+      <p class="shark-aquarium__sub" data-feeder-sub aria-live="polite">
+        Click anywhere in the tank to toss a snack, or tap the shark.
+      </p>
+      <div class="shark-aquarium__progress-row">
+        <span class="shark-aquarium__yours" data-feeder-yours>you've fed it 0 times</span>
+        <span class="shark-aquarium__next" data-feeder-next></span>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn--primary shark-aquarium__btn" data-feeder-btn>
+      <span data-feeder-prey>Toss Reef Fish</span>
+    </button>
+  </div>
+</aside>
+
+<script>
+  import '@scripts/feed-the-shark';
+</script>

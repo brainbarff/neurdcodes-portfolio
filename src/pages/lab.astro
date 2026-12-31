@@ -1,0 +1,212 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AsciiFieldStudy from '@components/AsciiFieldStudy.astro';
+import PhilippinesMapCard from '@components/PhilippinesMapCard.astro';
+import LabTerminal from '@components/LabTerminal.astro';
+import HammerheadGame from '@components/HammerheadGame.astro';
+import GuestbookBottles from '@components/GuestbookBottles.astro';
+import '@styles/lab.css';
+import { CREATIVE_CRAFT, EPIGRAPH, INFLUENCES, SHARK_SPRITE } from '@data/archive';
+---
+
+<BaseLayout
+  title="Lab"
+  description="Creative coding lab and personal curiosities of Luiz Balleza (neurdcodes): interactive Philippines map, CLI terminal, playable Hammerhead Hunt arcade game, procedural ASCII wave study, and atmospheric influences."
+>
+  <header class="chapter-head" data-reveal data-visible="true">
+    <div class="chapter-meta">
+      <a href="/#home" class="lab-back-btn">
+        <span aria-hidden="true">←</span>
+        <span>Main Portfolio</span>
+      </a>
+      <span class="status-note">
+        <span class="status-note__dot" aria-hidden="true"></span>
+        <span>lab.sys · Creative Computing &amp; Curiosities</span>
+      </span>
+    </div>
+    <h1>Lab &amp; Curiosities</h1>
+    <p class="chapter-lead">{CREATIVE_CRAFT.lead}</p>
+  </header>
+
+  <section class="section-band">
+    <PhilippinesMapCard />
+  </section>
+
+  <section class="section-band">
+    <div class="editorial-grid">
+      <div class="editorial-aside" data-reveal>
+        <p class="editorial-aside__eyebrow">
+          <span class="editorial-aside__num">01</span>
+          <span aria-hidden="true">/</span>
+          <span>Interactive Shell</span>
+        </p>
+        <h2>Mini CLI</h2>
+        <span class="editorial-aside__rule" aria-hidden="true"></span>
+        <p>
+          Explore my stack, projects, and system info straight from a lightweight browser shell—supports
+          Tab completion and command history.
+        </p>
+      </div>
+
+      <div data-reveal>
+        <LabTerminal />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="editorial-grid">
+      <div class="editorial-aside" data-reveal>
+        <p class="editorial-aside__eyebrow">
+          <span class="editorial-aside__num">02</span>
+          <span aria-hidden="true">/</span>
+          <span>Playable Arcade</span>
+        </p>
+        <h2>Hammerhead Hunt</h2>
+        <span class="editorial-aside__rule" aria-hidden="true"></span>
+        <p>
+          A zero-dependency HTML5 canvas arcade prototype—hunt depth-zone prey, dodge drifting sea
+          mines, and push your high score deeper.
+        </p>
+      </div>
+
+      <div data-reveal>
+        <HammerheadGame />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="editorial-grid">
+      <div class="editorial-aside" data-reveal>
+        <p class="editorial-aside__eyebrow">
+          <span class="editorial-aside__num">03</span>
+          <span aria-hidden="true">/</span>
+          <span>Creative Coding</span>
+        </p>
+        <h2>ASCII Wave Study</h2>
+        <span class="editorial-aside__rule" aria-hidden="true"></span>
+        <p>
+          A small generative experiment built with zero external libraries—exploring rhythm,
+          density, and calm motion inside plain text.
+        </p>
+      </div>
+
+      <div data-reveal>
+        <AsciiFieldStudy />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="editorial-grid">
+      <div class="editorial-aside" data-reveal>
+        <p class="editorial-aside__eyebrow">
+          <span class="editorial-aside__num">04</span>
+          <span aria-hidden="true">/</span>
+          <span>Craft &amp; Ambition</span>
+        </p>
+        <h2>Visual Practice</h2>
+        <span class="editorial-aside__rule" aria-hidden="true"></span>
+        <p>Creative interests pursued alongside software engineering.</p>
+      </div>
+
+      <div class="stack-md">
+        <article class="plate stack-md" data-reveal>
+          <div class="plate__header">
+            <h3>{CREATIVE_CRAFT.indieGameGoal.title}</h3>
+            <span class="tag tag--violet">{CREATIVE_CRAFT.indieGameGoal.status}</span>
+          </div>
+
+          <p>{CREATIVE_CRAFT.indieGameGoal.body}</p>
+
+          <ul class="tag-list" aria-label="Creative craft disciplines">
+            {CREATIVE_CRAFT.disciplines.map((item) => (
+              <li class="tag tag--violet">{item}</li>
+            ))}
+          </ul>
+
+          <div class="sprite-chip" aria-label={SHARK_SPRITE.label}>
+            <pre class="sprite-chip__art" aria-hidden="true">{SHARK_SPRITE.art}</pre>
+            <span class="mono-label">Sprite note · sharks, spiders &amp; jellyfish</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="editorial-grid">
+      <div class="editorial-aside" data-reveal>
+        <p class="editorial-aside__eyebrow">
+          <span class="editorial-aside__num">05</span>
+          <span aria-hidden="true">/</span>
+          <span>Atmosphere</span>
+        </p>
+        <h2>Influences &amp; References</h2>
+        <span class="editorial-aside__rule" aria-hidden="true"></span>
+        <p>Works that quietly shape how I think about mood, space, and storytelling.</p>
+      </div>
+
+      <div class="stack-md">
+        <div class="plate influences-plate" data-reveal>
+          <div class="plate__header">
+            <h3>Curated References</h3>
+            <span class="mono-label">{INFLUENCES.length} mediums</span>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <caption class="visually-hidden">Curated creative influences by category</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Medium</th>
+                  <th scope="col">Selected Works</th>
+                  <th scope="col">What Resonates</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  INFLUENCES.map((group) => (
+                    <tr>
+                      <th scope="row">{group.category}</th>
+                      <td>{group.works.join(', ')}</td>
+                      <td>{group.note}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <blockquote class="epigraph epigraph--card" data-reveal>
+          <p>“{EPIGRAPH.quote}”</p>
+          <footer>— {EPIGRAPH.author}</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="guestbook" class="section-band">
+    <div class="editorial-grid">
+      <div class="editorial-aside" data-reveal>
+        <p class="editorial-aside__eyebrow">
+          <span class="editorial-aside__num">06</span>
+          <span aria-hidden="true">/</span>
+          <span>Guestbook</span>
+        </p>
+        <h2>Message in a Bottle</h2>
+        <span class="editorial-aside__rule" aria-hidden="true"></span>
+        <p>
+          Leave a quick note for future visitors—backed live by Supabase so every bottle drifts
+          ashore across sessions.
+        </p>
+      </div>
+
+      <div data-reveal>
+        <GuestbookBottles />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

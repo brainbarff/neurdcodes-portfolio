@@ -1,0 +1,63 @@
+---
+import type { ArsenalCategory } from '@data/about';
+
+interface Props {
+  categories: readonly ArsenalCategory[];
+}
+
+const { categories } = Astro.props;
+const totalCount = categories.reduce((sum, cat) => sum + cat.items.length, 0);
+---
+
+<div class="arsenal" data-arsenal>
+  <div class="arsenal__head">
+    <div class="arsenal__title-row">
+      <h3>Tech Arsenal</h3>
+      <span class="arsenal__count" data-arsenal-count>{totalCount} equipped</span>
+    </div>
+
+    <div class="arsenal__filters" role="group" aria-label="Filter Tech Arsenal by category">
+      <button type="button" class="arsenal__filter" data-arsenal-filter="all" aria-pressed="true">
+        All
+      </button>
+      {
+        categories.map((cat) => (
+          <button
+            type="button"
+            class="arsenal__filter"
+            data-arsenal-filter={cat.id}
+            aria-pressed="false"
+          >
+            {cat.shortLabel}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="arsenal__groups">
+    {
+      categories.map((cat) => (
+        <div class="arsenal__group" data-arsenal-group={cat.id}>
+          <span class="arsenal__group-label">{cat.label}</span>
+          <ul class="arsenal__grid" aria-label={cat.label}>
+            {cat.items.map((item) => (
+              <li
+                class="arsenal__chip"
+                data-arsenal-item={cat.id}
+                style={`--tech-color: ${item.color}`}
+              >
+                <span class="arsenal__chip-dot" aria-hidden="true"></span>
+                <span>{item.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import '@scripts/arsenal-filter';
+</script>

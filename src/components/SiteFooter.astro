@@ -1,0 +1,67 @@
+---
+import { SITE } from '@data/site';
+
+const buildYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="page-frame site-footer__inner">
+    <p class="site-footer__copy">
+      <span class="site-footer__symbol" aria-hidden="true">©</span>
+      <span class="visually-hidden">Copyright </span>
+      <span data-current-year>{buildYear}</span> {SITE.alias}
+    </p>
+
+    <p class="site-footer__clock" aria-label="Current time in Manila">
+      MNL <span data-mnl-clock>--:--:--</span>
+    </p>
+
+    <div class="site-footer__right">
+      <button type="button" class="back-to-top" data-back-to-top>
+        Back to top <span aria-hidden="true">↑</span>
+      </button>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var yearEl = document.querySelector('[data-current-year]');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      var clockEls = document.querySelectorAll('[data-mnl-clock]');
+      var shortClockEls = document.querySelectorAll('[data-mnl-clock-short]');
+      if (clockEls.length || shortClockEls.length) {
+        var fmtFull = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Manila',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        });
+        var fmtShort = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Manila',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        });
+        var tick = function () {
+          var now = new Date();
+          var fullStr = fmtFull.format(now);
+          var shortStr = fmtShort.format(now);
+          clockEls.forEach(function (el) { el.textContent = fullStr; });
+          shortClockEls.forEach(function (el) { el.textContent = shortStr; });
+        };
+        tick();
+        window.setInterval(tick, 1000);
+      }
+
+      var topBtn = document.querySelector('[data-back-to-top]');
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+        });
+      }
+    })();
+  </script>
+</footer>

@@ -1,0 +1,87 @@
+---
+// Pre-compute a deterministic initial frame at build time for zero CLS and instant first paint
+const INIT_COLS = 56;
+const INIT_ROWS = 16;
+const INIT_RAMP = ' .:-=+*#%@';
+
+function renderStaticInitialFrame(): string {
+  const lines: string[] = [];
+  const t = 1.4;
+  for (let y = 0; y < INIT_ROWS; y++) {
+    let row = '';
+    const ny = (y / INIT_ROWS) * 2 - 1;
+    for (let x = 0; x < INIT_COLS; x++) {
+      const nx = (x / INIT_COLS) * 2 - 1;
+      const w1 = Math.sin(nx * 4.2 + t * 0.9 + Math.cos(ny * 2.4 - t * 0.4));
+      const w2 = Math.cos(ny * 5.0 - t * 0.7 + nx * 1.8);
+      const radial = Math.sin(Math.hypot(nx * 1.35, ny * 0.95) * 6.0 - t * 1.1);
+      const value = (w1 * 0.45 + w2 * 0.3 + radial * 0.25 + 1) * 0.5;
+      const idx = Math.max(0, Math.min(INIT_RAMP.length - 1, Math.floor(value * INIT_RAMP.length)));
+      row += INIT_RAMP[idx];
+    }
+    lines.push(row);
+  }
+  return lines.join('\n');
+}
+
+const initialFrame = renderStaticInitialFrame();
+---
+
+<figure class="ascii-chamber" data-ascii-study>
+  <div class="ascii-toolbar">
+    <div class="stack-sm">
+      <p class="mono-label">Interactive Study 01 / Procedural ASCII</p>
+      <p>Calm multi-harmonic wave interference field rendered in monospace ink.</p>
+    </div>
+
+    <div class="ascii-controls" role="group" aria-label="ASCII field study controls">
+      <div class="ascii-group">
+        <button type="button" class="ascii-btn" data-ascii-toggle>Pause</button>
+        <button type="button" class="ascii-btn" data-ascii-step>Step</button>
+      </div>
+
+      <div class="ascii-group" role="group" aria-label="Grid density">
+        <span class="ascii-group__label">Density</span>
+        <button type="button" class="ascii-btn" data-ascii-density="sparse" aria-pressed="false">
+          Sparse
+        </button>
+        <button type="button" class="ascii-btn" data-ascii-density="balanced" aria-pressed="true">
+          Balanced
+        </button>
+        <button type="button" class="ascii-btn" data-ascii-density="dense" aria-pressed="false">
+          Dense
+        </button>
+      </div>
+
+      <div class="ascii-group" role="group" aria-label="Character ramp">
+        <span class="ascii-group__label">Glyphs</span>
+        <button type="button" class="ascii-btn" data-ascii-ramp="fine" aria-pressed="true">
+          Fine
+        </button>
+        <button type="button" class="ascii-btn" data-ascii-ramp="contour" aria-pressed="false">
+          Contour
+        </button>
+        <button type="button" class="ascii-btn" data-ascii-ramp="minimal" aria-pressed="false">
+          Minimal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ascii-screen" data-ascii-screen>
+    <pre class="ascii-grid" aria-hidden="true" data-ascii-output>{initialFrame}</pre>
+  </div>
+
+  <figcaption class="ascii-caption">
+    <span>
+      Move pointer gently across the field to introduce a decaying ripple, or pause and step frame by frame.
+    </span>
+    <span class="mono-label" data-ascii-status aria-live="polite">
+      State: running · Balanced · Fine
+    </span>
+  </figcaption>
+</figure>
+
+<script>
+  import '@scripts/ascii-field';
+</script>

@@ -1,0 +1,22 @@
+{
+  "name": "neurdcodes-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal developer portfolio and creative archive of Ryan Luiz M. Balleza (neurdcodes).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^6.0.2",
+    "@fontsource/space-grotesk": "^6.0.2",
+    "astro": "^7.5.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

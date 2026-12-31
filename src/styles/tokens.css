@@ -1,0 +1,97 @@
+@layer tokens {
+  :root {
+    color-scheme: dark;
+
+    /* Strict 2-Color Theme: Carbon Black + Phosphor Green */
+    --surface-page: #09090b;
+    --surface-elevated: #111114;
+    --surface-inset: #0d0d10;
+
+    --ink-primary: #f4f4f5;
+    --ink-secondary: #a1a1aa;
+    --ink-muted: #71717a;
+
+    --border-subtle: #222228;
+    --border-strong: #3f3f46;
+
+    /* Unified single accent: Carbon Black + Titanium (default; switchable via accent bar) */
+    --accent-signal: #e4e4e7;
+    --accent-crimson: #e4e4e7;
+    --accent-violet: #e4e4e7;
+    /* Lifted text-contrast variant so darker accents (e.g. Blood) stay crisp on dark surfaces */
+    --accent-text: color-mix(in oklab, var(--accent-signal) 76%, var(--ink-primary));
+
+    --accent-crimson-soft: color-mix(in oklab, var(--accent-signal) 10%, var(--surface-page));
+    --accent-violet-soft: color-mix(in oklab, var(--accent-signal) 10%, var(--surface-page));
+    --accent-signal-soft: color-mix(in oklab, var(--accent-signal) 10%, var(--surface-page));
+
+    /* Architectural depth & micro-grid tokens */
+    --grid-dot: rgba(244, 244, 245, 0.055);
+    --hero-glow: rgba(228, 228, 231, 0.05);
+    --plate-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 8px 24px rgba(0, 0, 0, 0.38);
+    --plate-shadow-hover:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 14px 36px rgba(0, 0, 0, 0.55);
+
+    --scrollbar-track: var(--surface-page);
+    --scrollbar-thumb: var(--border-strong);
+
+    /* Typography — Space Grotesk (display/body) + JetBrains Mono (technical/code) */
+    --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+    /* Fluid Type Scale (max <= 2.5 * min for WCAG 1.4.4 200% zoom) */
+    --text-xs: 0.78rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: clamp(1.0625rem, 1rem + 0.35vw, 1.2rem);
+    --text-xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.55rem);
+    --text-2xl: clamp(1.6rem, 1.25rem + 1.4vw, 2.25rem);
+    --text-3xl: clamp(2.1rem, 1.55rem + 2.4vw, 3.35rem);
+
+    /* Spacing & Rhythm */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4.5rem;
+    --space-9: 6rem;
+
+    /* Layout Constraints */
+    --measure: 64ch;
+    --container-max: 70rem;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    /* Motion */
+    --duration-fast: 150ms;
+    --duration-base: 240ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    accent-color: var(--accent-signal);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  @media (forced-colors: active) {
+    :root {
+      --surface-page: Canvas;
+      --surface-elevated: Canvas;
+      --surface-inset: Canvas;
+      --ink-primary: CanvasText;
+      --ink-secondary: CanvasText;
+      --ink-muted: GrayText;
+      --border-subtle: CanvasText;
+      --border-strong: CanvasText;
+      --accent-crimson: LinkText;
+      --accent-violet: LinkText;
+      --accent-signal: Highlight;
+    }
+  }
+}

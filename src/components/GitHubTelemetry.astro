@@ -1,0 +1,65 @@
+---
+interface Props {
+  username?: string;
+}
+
+const { username = 'brainbarff' } = Astro.props;
+const profileUrl = `https://github.com/${username}`;
+---
+
+<aside class="plate gh-telemetry" data-gh-telemetry data-gh-user={username} aria-label="Live GitHub activity">
+  <div class="gh-telemetry__head">
+    <div class="gh-telemetry__id">
+      <span class="status-note__dot" aria-hidden="true"></span>
+      <span class="gh-telemetry__file">github.log</span>
+      <a
+        href={profileUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="gh-telemetry__handle"
+      >
+        @{username}<span class="visually-hidden"> on GitHub (opens in a new tab)</span>
+      </a>
+    </div>
+
+    <div class="gh-telemetry__stats" aria-label="GitHub profile summary">
+      <span class="gh-stat">REPOS <strong data-gh-repos>—</strong></span>
+      <span class="gh-stat">FOLLOWERS <strong data-gh-followers>—</strong></span>
+      <span class="gh-stat">FOLLOWING <strong data-gh-following>—</strong></span>
+    </div>
+  </div>
+
+  <ul class="gh-telemetry__list" data-gh-list aria-live="polite">
+    <li class="gh-telemetry__row gh-telemetry__row--loading">
+      <span class="gh-telemetry__sha">·······</span>
+      <span class="gh-telemetry__msg">Fetching recent activity from GitHub...</span>
+      <span class="gh-telemetry__time">live</span>
+    </li>
+    <li class="gh-telemetry__row gh-telemetry__row--loading" aria-hidden="true">
+      <span class="gh-telemetry__sha">·······</span>
+      <span class="gh-telemetry__msg">Syncing repositories &amp; commit stream...</span>
+      <span class="gh-telemetry__time">...</span>
+    </li>
+    <li class="gh-telemetry__row gh-telemetry__row--loading" aria-hidden="true">
+      <span class="gh-telemetry__sha">·······</span>
+      <span class="gh-telemetry__msg">Awaiting response from api.github.com...</span>
+      <span class="gh-telemetry__time">...</span>
+    </li>
+  </ul>
+
+  <div class="gh-telemetry__foot">
+    <span class="gh-telemetry__source" data-gh-status>Connecting to GitHub API</span>
+    <a
+      href={profileUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="gh-telemetry__more"
+    >
+      View profile on GitHub ↗<span class="visually-hidden"> (opens in a new tab)</span>
+    </a>
+  </div>
+</aside>
+
+<script>
+  import '@scripts/github-telemetry';
+</script>

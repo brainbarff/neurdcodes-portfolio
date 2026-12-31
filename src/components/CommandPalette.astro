@@ -1,0 +1,97 @@
+---
+import { OPTIONAL_CONTACT, SITE, SOCIAL_LINKS } from '@data/site';
+import { KENJIS_KITCHEN } from '@data/projects';
+
+interface PaletteAction {
+  readonly id: string;
+  readonly group: 'Navigate' | 'Quick Actions' | 'System';
+  readonly label: string;
+  readonly hint: string;
+  readonly keywords: string;
+  readonly kind: 'link' | 'external' | 'copy' | 'gate' | 'accent';
+  readonly target: string;
+  readonly glow?: string;
+}
+
+const ACTIONS: readonly PaletteAction[] = [
+  { id: 'go-home', group: 'Navigate', label: 'Home', hint: '/#home', keywords: 'top start hero intro', kind: 'link', target: '/#home' },
+  { id: 'go-about', group: 'Navigate', label: 'About & Tech Arsenal', hint: '/#about', keywords: 'skills stack background education certifications', kind: 'link', target: '/#about' },
+  { id: 'go-projects', group: 'Navigate', label: 'Projects', hint: '/#projects', keywords: 'work kenji takoyaki hospital capstone', kind: 'link', target: '/#projects' },
+  { id: 'go-contact', group: 'Navigate', label: 'Contact', hint: '/#contact', keywords: 'email ojt internship hire touch', kind: 'link', target: '/#contact' },
+  { id: 'go-lab', group: 'Navigate', label: 'Lab & Curiosities', hint: '/lab', keywords: 'map philippines ascii terminal game experiment', kind: 'link', target: '/lab' },
+  { id: 'go-resume', group: 'Navigate', label: 'Resume (Print / PDF)', hint: '/resume', keywords: 'cv harvard download pdf education', kind: 'link', target: '/resume' },
+
+  { id: 'act-copy-email', group: 'Quick Actions', label: `Copy Email (${OPTIONAL_CONTACT.email ?? 'luizryan@gmail.com'})`, hint: 'Clipboard', keywords: 'mail address copy contact', kind: 'copy', target: OPTIONAL_CONTACT.email ?? 'luizryan@gmail.com' },
+  { id: 'act-kenji', group: 'Quick Actions', label: "Open Kenji's Kitchen", hint: 'Live ↗', keywords: 'capstone site restaurant ordering', kind: 'external', target: KENJIS_KITCHEN.liveUrl },
+  { id: 'act-github', group: 'Quick Actions', label: 'Open GitHub Profile', hint: 'github.com/brainbarff ↗', keywords: 'code repos git source', kind: 'external', target: SOCIAL_LINKS.github },
+  { id: 'act-discord', group: 'Quick Actions', label: 'Open Discord Profile', hint: 'Discord ↗', keywords: 'chat social community', kind: 'external', target: SOCIAL_LINKS.discord },
+
+  { id: 'sys-jaws', group: 'System', label: 'Summon CRT Gatekeeper (JAWS.SYS)', hint: 'jaws', keywords: 'crt bios shark glitch shatter matrix', kind: 'gate', target: 'jaws' },
+  { id: 'acc-titanium', group: 'System', label: 'Accent: Titanium', hint: '#e4e4e7', keywords: 'theme color white monochrome', kind: 'accent', target: '#e4e4e7', glow: 'rgba(228,228,231,0.05)' },
+  { id: 'acc-steel', group: 'System', label: 'Accent: Steel', hint: '#94a3b8', keywords: 'theme color slate silver grey', kind: 'accent', target: '#94a3b8', glow: 'rgba(148,163,184,0.055)' },
+  { id: 'acc-blood', group: 'System', label: 'Accent: Blood', hint: '#b91c1c', keywords: 'theme color dark red crimson', kind: 'accent', target: '#b91c1c', glow: 'rgba(185,28,28,0.09)' },
+  { id: 'acc-crimson', group: 'System', label: 'Accent: Crimson', hint: '#ef4444', keywords: 'theme color bright red', kind: 'accent', target: '#ef4444', glow: 'rgba(239,68,68,0.06)' },
+  { id: 'acc-cobalt', group: 'System', label: 'Accent: Cobalt', hint: '#4f8ff7', keywords: 'theme color navy blue', kind: 'accent', target: '#4f8ff7', glow: 'rgba(79,143,247,0.065)' },
+  { id: 'acc-purple', group: 'System', label: 'Accent: Purple', hint: '#8b5cf6', keywords: 'theme color electric violet', kind: 'accent', target: '#8b5cf6', glow: 'rgba(139,92,246,0.065)' },
+] as const;
+
+const GROUPS = ['Navigate', 'Quick Actions', 'System'] as const;
+---
+
+<dialog
+  id="cmd-palette"
+  class="cmd-palette"
+  data-cmd-palette
+  aria-label={`${SITE.alias} command palette`}
+  {...({ closedby: 'any' } as Record<string, string>)}
+>
+  <div class="cmd-palette__head">
+    <span class="cmd-palette__prompt" aria-hidden="true">&gt;</span>
+    <input
+      type="search"
+      class="cmd-palette__input"
+      placeholder="Type a command or search..."
+      autocomplete="off"
+      spellcheck="false"
+      aria-label="Filter commands"
+      autofocus
+      data-cmd-input
+    />
+    <button type="button" class="project-modal__close" data-cmd-close aria-label="Close command palette">
+      ESC
+    </button>
+  </div>
+
+  <div class="cmd-palette__list" role="listbox" aria-label="Commands" data-cmd-list>
+    {
+      GROUPS.map((group) => (
+        <div class="cmd-palette__group" data-cmd-group={group}>
+          <p class="cmd-palette__group-label">{group}</p>
+          {ACTIONS.filter((a) => a.group === group).map((action) => (
+            <button
+              type="button"
+              role="option"
+              class="cmd-palette__item"
+              data-cmd-item
+              data-cmd-kind={action.kind}
+              data-cmd-target={action.target}
+              data-cmd-glow={action.glow ?? ''}
+              data-cmd-search={`${action.label} ${action.hint} ${action.keywords} ${action.group}`.toLowerCase()}
+              aria-selected="false"
+            >
+              <span class="cmd-palette__item-label">{action.label}</span>
+              <span class="cmd-palette__item-hint">{action.hint}</span>
+            </button>
+          ))}
+        </div>
+      ))
+    }
+    <p class="cmd-palette__empty" data-cmd-empty hidden>No matching commands.</p>
+  </div>
+
+  <div class="cmd-palette__foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+    <span><kbd>↵</kbd> run</span>
+    <span class="cmd-palette__status" role="status" data-cmd-status></span>
+  </div>
+</dialog>

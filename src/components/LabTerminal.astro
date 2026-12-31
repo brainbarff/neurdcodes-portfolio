@@ -1,0 +1,85 @@
+---
+import { OPTIONAL_CONTACT, SITE, SOCIAL_LINKS } from '@data/site';
+import { TECH_ARSENAL } from '@data/about';
+import { ACADEMIC_PROJECTS, KENJIS_KITCHEN } from '@data/projects';
+import { RESUME_META } from '@data/resume';
+
+const terminalData = {
+  alias: SITE.alias,
+  legalName: SITE.legalName,
+  school: SITE.school,
+  location: SITE.location,
+  graduation: SITE.expectedGraduation,
+  email: OPTIONAL_CONTACT.email ?? 'luizryan@gmail.com',
+  github: SOCIAL_LINKS.github,
+  discord: SOCIAL_LINKS.discord,
+  ojt: RESUME_META.ojtAvailability,
+  stack: TECH_ARSENAL.map((c) => ({
+    label: c.label,
+    items: c.items.map((i) => i.name),
+  })),
+  projects: [
+    {
+      name: KENJIS_KITCHEN.shortTitle,
+      meta: `${KENJIS_KITCHEN.category} · ${KENJIS_KITCHEN.period} · ${KENJIS_KITCHEN.liveUrl}`,
+    },
+    ...ACADEMIC_PROJECTS.map((p) => ({
+      name: p.shortTitle,
+      meta: `${p.category} · ${p.year} · ${p.language}`,
+    })),
+  ],
+  certs: RESUME_META.certifications.map((c) => `${c.title} (${c.date}) — ${c.issuer}`),
+  involvement: RESUME_META.involvement.map((i) => `${i.organization} (${i.date}) — ${i.role}`),
+};
+
+const QUICK_CMDS = ['help', 'neofetch', 'whoami', 'stack', 'projects', 'certs', 'jaws'] as const;
+---
+
+<div class="lab-term plate" data-lab-term>
+  <script type="application/json" data-lab-term-payload set:html={JSON.stringify(terminalData)} />
+
+  <div class="mac-card__bar">
+    <span class="mac-dots" aria-hidden="true">
+      <span class="mac-dot mac-dot--red"></span>
+      <span class="mac-dot mac-dot--yellow"></span>
+      <span class="mac-dot mac-dot--green"></span>
+    </span>
+    <span class="mac-card__meta">{SITE.alias}@sti: ~ (bash)</span>
+    <button type="button" class="project-modal__close" data-term-clear>clear</button>
+  </div>
+
+  <div class="lab-term__quick" aria-label="Quick commands">
+    {
+      QUICK_CMDS.map((cmd) => (
+        <button type="button" class="lab-term__chip" data-term-run={cmd}>
+          {cmd}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="lab-term__body" data-term-output role="log" aria-live="polite" aria-label="Terminal output">
+    <p class="lab-term__line lab-term__line--muted">
+      {SITE.alias} interactive shell v1.0 — type <strong>help</strong> or tap a quick command above.
+    </p>
+  </div>
+
+  <form class="lab-term__prompt" data-term-form autocomplete="off">
+    <label for="lab-term-input" class="lab-term__ps1">
+      <span class="lab-term__user">{SITE.alias}@sti</span>:<span class="lab-term__path">~</span>$
+    </label>
+    <input
+      id="lab-term-input"
+      type="text"
+      class="lab-term__input"
+      placeholder="help"
+      spellcheck="false"
+      autocapitalize="off"
+      data-term-input
+    />
+  </form>
+</div>
+
+<script>
+  import '@scripts/lab-terminal';
+</script>

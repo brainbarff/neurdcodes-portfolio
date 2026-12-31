@@ -1,0 +1,164 @@
+---
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? '';
+const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
+---
+
+<div
+  class="plate bottle-board stack-md"
+  data-guestbook
+  data-supabase-url={supabaseUrl}
+  data-supabase-key={supabaseAnonKey}
+>
+  <div class="plate__header bottle-board__header">
+    <div class="bottle-board__title-wrap">
+      <h3 id="guestbook-heading">Message in a Bottle</h3>
+      <span class="bottle-board__mode" data-gb-mode>
+        {supabaseUrl && supabaseAnonKey ? 'GLOBAL' : 'LOCAL'}
+      </span>
+    </div>
+    <span class="mono-label" data-gb-count>Loading bottles…</span>
+  </div>
+
+  <form
+    class="bottle-form"
+    method="POST"
+    action="#guestbook"
+    aria-labelledby="guestbook-heading"
+    novalidate
+    data-gb-form
+  >
+    <!-- Silent anti-spam honeypot hidden from keyboard & assistive technology -->
+    <div class="bottle-honeypot" aria-hidden="true">
+      <label for="gb-website">Website</label>
+      <input
+        id="gb-website"
+        name="website"
+        type="text"
+        tabindex="-1"
+        autocomplete="off"
+        data-gb-hp
+      />
+    </div>
+
+    <div class="bottle-form__row">
+      <div class="bottle-field">
+        <label for="gb-author" class="bottle-field__label">
+          Name or Handle <span class="bottle-field__req" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="gb-author"
+          name="author"
+          type="text"
+          class="bottle-input"
+          autocomplete="nickname"
+          enterkeyhint="next"
+          maxlength="32"
+          required
+          aria-describedby="gb-author-hint"
+          placeholder="e.g. Alex / @dev"
+          data-gb-author
+        />
+        <span id="gb-author-hint" class="bottle-field__hint" data-gb-author-hint>
+          Up to 32 characters.
+        </span>
+      </div>
+
+      <fieldset class="bottle-stamps">
+        <legend class="bottle-field__label">Bottle Stamp</legend>
+        <div class="bottle-stamps__grid">
+          <div class="bottle-stamp">
+            <input
+              id="gb-tag-bottle"
+              type="radio"
+              name="tag"
+              value="bottle"
+              class="bottle-stamp__input"
+              checked
+            />
+            <label for="gb-tag-bottle" class="bottle-stamp__label">
+              <span aria-hidden="true">🍾</span>
+              <span>Drift</span>
+            </label>
+          </div>
+          <div class="bottle-stamp">
+            <input
+              id="gb-tag-dev"
+              type="radio"
+              name="tag"
+              value="dev"
+              class="bottle-stamp__input"
+            />
+            <label for="gb-tag-dev" class="bottle-stamp__label">
+              <span aria-hidden="true">⌘</span>
+              <span>Dev</span>
+            </label>
+          </div>
+          <div class="bottle-stamp">
+            <input
+              id="gb-tag-shark"
+              type="radio"
+              name="tag"
+              value="shark"
+              class="bottle-stamp__input"
+            />
+            <label for="gb-tag-shark" class="bottle-stamp__label">
+              <span aria-hidden="true">🦈</span>
+              <span>Shark</span>
+            </label>
+          </div>
+          <div class="bottle-stamp">
+            <input
+              id="gb-tag-wave"
+              type="radio"
+              name="tag"
+              value="wave"
+              class="bottle-stamp__input"
+            />
+            <label for="gb-tag-wave" class="bottle-stamp__label">
+              <span aria-hidden="true">≈</span>
+              <span>Wave</span>
+            </label>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="bottle-field">
+      <div class="bottle-field__label-row">
+        <label for="gb-message" class="bottle-field__label">
+          Note <span class="bottle-field__req" aria-hidden="true">*</span>
+        </label>
+        <span class="bottle-field__counter" data-gb-char-count>0 / 220</span>
+      </div>
+      <textarea
+        id="gb-message"
+        name="message"
+        class="bottle-textarea"
+        rows="3"
+        maxlength="220"
+        required
+        aria-describedby="gb-message-hint"
+        placeholder="Say hi, drop what you're building, or leave a note for future visitors…"
+        data-gb-message
+      ></textarea>
+      <span id="gb-message-hint" class="bottle-field__hint" data-gb-message-hint>
+        Public note (1–220 characters). Keep it respectful.
+      </span>
+    </div>
+
+    <div class="bottle-form__foot">
+      <p class="bottle-status" role="status" aria-live="polite" data-gb-status></p>
+      <button type="submit" class="btn btn--primary bottle-submit" data-gb-submit>
+        Toss Bottle
+      </button>
+    </div>
+  </form>
+
+  <ul class="bottle-feed" aria-label="Visitor guestbook notes" data-gb-list>
+    <li class="bottle-empty">Listening for drifting bottles…</li>
+  </ul>
+</div>
+
+<script>
+  import '@scripts/guestbook-bottles';
+</script>

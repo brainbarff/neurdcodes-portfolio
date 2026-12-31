@@ -1,0 +1,101 @@
+@layer layout {
+  .site-shell {
+    min-block-size: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .page-frame {
+    inline-size: min(100% - var(--space-6), var(--container-max));
+    margin-inline: auto;
+
+    @media (width <= 36rem) {
+      inline-size: min(100% - var(--space-4), var(--container-max));
+    }
+  }
+
+  .page-main {
+    padding-block-start: clamp(var(--space-6), 5vw, var(--space-8));
+    padding-block-end: clamp(var(--space-8), 7vw, var(--space-9));
+  }
+
+  /* Monograph chapter header */
+  .chapter-head {
+    display: grid;
+    gap: var(--space-4);
+    padding-block-end: var(--space-6);
+    border-block-end: 1px solid var(--border-subtle);
+    margin-block-end: var(--space-7);
+  }
+
+  .chapter-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .chapter-lead {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    max-inline-size: 60ch;
+  }
+
+  /* Editorial section band with left chapter/index column on wide viewports */
+  .section-band {
+    container-type: inline-size;
+    padding-block: var(--space-7);
+
+    &:not(:last-child) {
+      border-block-end: 1px solid var(--border-subtle);
+    }
+
+    &:first-child {
+      padding-block-start: 0;
+    }
+  }
+
+  .editorial-grid {
+    display: grid;
+    gap: var(--space-5) var(--space-7);
+    grid-template-columns: 1fr;
+
+    @container (inline-size >= 50rem) {
+      grid-template-columns: minmax(12rem, 15.5rem) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  .editorial-aside {
+    display: grid;
+    gap: var(--space-2);
+
+    @container (inline-size >= 50rem) {
+      position: sticky;
+      inset-block-start: var(--space-6);
+    }
+  }
+
+  .two-col-grid {
+    container-type: inline-size;
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: 1fr;
+    align-items: start;
+
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .three-col-grid {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: 1fr;
+
+    @media (width >= 54rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}

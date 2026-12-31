@@ -1,0 +1,1023 @@
+@layer components {
+  /* Epigraph Quote */
+  .epigraph {
+    border-inline-start: 2px solid var(--accent-signal);
+    padding-inline-start: var(--space-5);
+    padding-block: var(--space-1);
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .epigraph--card {
+    padding: clamp(var(--space-4), 3vw, var(--space-5));
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 2px solid var(--accent-signal);
+    border-radius: var(--radius-md);
+    background-color: color-mix(in oklab, var(--surface-elevated) 75%, var(--surface-page));
+  }
+
+  /* Lab Page Back Button & Framed Influences Table */
+  .lab-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding-block: 0.28rem;
+    padding-inline: 0.7rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background-color: var(--surface-elevated);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-secondary);
+    text-decoration: none;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      border-color: color-mix(in oklab, var(--accent-signal) 55%, var(--border-strong));
+      color: var(--accent-text);
+    }
+  }
+
+  .influences-plate table tr:last-child :where(th, td) {
+    border-block-end: 0;
+  }
+
+  .epigraph p {
+    font-family: var(--font-sans);
+    font-style: italic;
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--ink-primary);
+  }
+
+  .epigraph footer {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  /* Procedural ASCII Field Study */
+  .ascii-chamber {
+    contain: layout style paint;
+    display: grid;
+    gap: var(--space-4);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background-color: var(--surface-elevated);
+    padding: clamp(var(--space-4), 3vw, var(--space-5));
+  }
+
+  .ascii-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block-end: var(--space-3);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .ascii-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .ascii-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .ascii-group__label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-inline-end: 0.25rem;
+  }
+
+  .ascii-btn {
+    min-block-size: 2rem;
+    min-inline-size: 2rem;
+    padding-block: 0.25rem;
+    padding-inline: 0.65rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-page);
+    color: var(--ink-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    cursor: pointer;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+
+    &:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--accent-signal);
+      background-color: var(--accent-signal-soft);
+      color: var(--accent-text);
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    @media (pointer: coarse) {
+      min-block-size: 2.75rem;
+      padding-inline: 0.85rem;
+    }
+  }
+
+  .ascii-screen {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-inset);
+    padding: var(--space-4);
+    overflow: hidden;
+    cursor: crosshair;
+    user-select: none;
+  }
+
+  .ascii-grid {
+    font-family: var(--font-mono);
+    font-size: clamp(0.62rem, 0.5rem + 0.45vw, 0.84rem);
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    color: var(--ink-primary);
+    white-space: pre;
+    overflow: hidden;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .ascii-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  /* Subtle inline creature sprite chip */
+  .sprite-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-block: 0.35rem;
+    padding-inline: 0.7rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-inset);
+    max-inline-size: fit-content;
+  }
+
+  .sprite-chip__art {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.15;
+    color: var(--accent-text);
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    inline-size: 100%;
+  }
+
+  /* Sticky Full-Width Scroll-Storytelling Philippines Spread (jarnket-inspired) */
+  .ph-story {
+    position: relative;
+    min-block-size: 195dvh;
+    margin-block-end: var(--space-7);
+
+    @media (prefers-reduced-motion: reduce) {
+      min-block-size: auto;
+    }
+  }
+
+  .ph-story__sticky {
+    position: sticky;
+    inset-block-start: 3.5rem;
+    min-block-size: calc(100dvh - 3.5rem);
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+
+    @media (prefers-reduced-motion: reduce) {
+      position: static;
+      min-block-size: auto;
+      padding-block: var(--space-6);
+    }
+  }
+
+  .ph-story__stage {
+    position: relative;
+    display: grid;
+    align-items: center;
+    inline-size: 100%;
+    max-inline-size: 62rem;
+    margin-inline: auto;
+    gap: var(--space-5);
+  }
+
+  .ph-story__map-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    z-index: 3;
+
+    @media (width >= 48rem) {
+      grid-area: 1 / 1;
+      justify-content: flex-start;
+      padding-inline-start: 4%;
+    }
+  }
+
+  .ph-story__svg {
+    inline-size: min(100%, 30rem);
+    block-size: auto;
+    transform-origin: 45.4% 39.4%;
+    transform: translate3d(var(--ph-pan-x, 0px), 0, 0) scale(var(--ph-zoom, 0.96));
+    will-change: transform;
+    opacity: 0.95;
+  }
+
+  .ph-story__copy {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-4);
+    opacity: var(--ph-copy-opacity, 1);
+    pointer-events: none;
+
+    @media (width >= 48rem) {
+      grid-area: 1 / 1;
+      justify-self: end;
+      max-inline-size: 36rem;
+    }
+  }
+
+  .ph-story__hint {
+    opacity: 0.7;
+  }
+
+  /* Interactive Map Symbol Hover & Info Card */
+  .ph-symbol {
+    cursor: pointer;
+    outline: none;
+    transition: filter var(--duration-fast) var(--ease-out);
+
+    &:hover,
+    &:focus-visible,
+    &.is-pinned {
+      filter: drop-shadow(0 0 6px var(--accent-signal));
+    }
+  }
+
+  .ph-region-btn__bg {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 0.75;
+    transition:
+      fill var(--duration-fast) var(--ease-out),
+      stroke var(--duration-fast) var(--ease-out);
+  }
+
+  .ph-region-btn:hover .ph-region-btn__bg,
+  .ph-region-btn:focus-visible .ph-region-btn__bg,
+  .ph-region-btn.is-pinned .ph-region-btn__bg {
+    fill: color-mix(in oklab, var(--accent-signal) 14%, var(--surface-page));
+    stroke: color-mix(in oklab, var(--accent-signal) 65%, transparent);
+  }
+
+  .ph-region-btn:hover .ph-feature__region,
+  .ph-region-btn:focus-visible .ph-feature__region,
+  .ph-region-btn.is-pinned .ph-feature__region {
+    opacity: 1;
+  }
+
+  .ph-symbol-card {
+    position: absolute;
+    inset-block-end: 0.5rem;
+    inset-inline-start: 0.5rem;
+    z-index: 20;
+    inline-size: min(calc(100% - 1rem), 21rem);
+    padding: var(--space-4);
+    border: 1px solid color-mix(in oklab, var(--accent-signal) 60%, var(--border-subtle));
+    border-radius: 12px;
+    background-color: color-mix(in oklab, var(--surface-elevated) 94%, transparent);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+    display: grid;
+    gap: 0.45rem;
+    pointer-events: none;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .ph-symbol-card__badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-signal);
+  }
+
+  .ph-symbol-card__title {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .ph-symbol-card__row {
+    font-size: var(--text-xs);
+    line-height: 1.55;
+    color: var(--ink-secondary);
+  }
+
+  .ph-symbol-card__key {
+    font-family: var(--font-mono);
+    color: var(--ink-primary);
+  }
+
+  .ph-story__text {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.05rem + 1.15vw, 2rem);
+    font-weight: 500;
+    line-height: 1.42;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+    max-inline-size: 34ch;
+    text-shadow: 0 2px 24px var(--surface-page);
+  }
+
+  .ph-word {
+    transition: opacity 90ms linear;
+  }
+
+  .ph-feature__city {
+    fill: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  .ph-feature__sub {
+    fill: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 7.5px;
+    letter-spacing: 0.06em;
+  }
+
+  .ph-feature__region {
+    fill: var(--accent-signal);
+    opacity: 0.65;
+    font-family: var(--font-mono);
+    font-size: 7.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+  }
+
+  .ph-map-pin__core {
+    fill: var(--accent-signal);
+  }
+
+  .ph-map-pin__ring {
+    fill: none;
+    stroke: var(--accent-signal);
+    stroke-width: 1.25;
+    transform-origin: 0 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: map-radar 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+  }
+
+  .ph-map-pin__ring--delayed {
+    @media (prefers-reduced-motion: no-preference) {
+      animation-delay: 1.2s;
+    }
+  }
+
+  @keyframes map-radar {
+    0% {
+      opacity: 0.9;
+      transform: scale(0.35);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(2);
+    }
+  }
+
+  /* =========================================================
+     LAB INTERACTIVE TERMINAL (neurdcodes@sti:~)
+     ========================================================= */
+  .lab-term {
+    padding: 0;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+  }
+
+  .lab-term__quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.65rem var(--space-4);
+    border-block-end: 1px solid var(--border-subtle);
+    background-color: color-mix(in oklab, var(--surface-inset) 65%, var(--surface-elevated));
+  }
+
+  .lab-term__chip {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background-color: var(--surface-page);
+    color: var(--ink-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      border-color: color-mix(in oklab, var(--accent-signal) 55%, var(--border-strong));
+      color: var(--accent-text);
+    }
+  }
+
+  .lab-term__body {
+    min-block-size: 13.5rem;
+    max-block-size: 20rem;
+    overflow-y: auto;
+    padding: var(--space-4);
+    background-color: var(--surface-inset);
+    display: grid;
+    align-content: start;
+    gap: 0.22rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.55;
+    cursor: text;
+  }
+
+  .lab-term__line {
+    margin: 0;
+    max-inline-size: none;
+    color: var(--ink-secondary);
+    word-break: break-word;
+  }
+
+  .lab-term__line--cmd {
+    color: var(--ink-primary);
+    margin-block-start: 0.35rem;
+  }
+
+  .lab-term__line--accent {
+    color: var(--accent-text);
+  }
+
+  .lab-term__line--muted {
+    color: var(--ink-muted);
+  }
+
+  .lab-term__line--pre {
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.35;
+    overflow-x: auto;
+    white-space: pre;
+    margin-block: 0.25rem;
+  }
+
+  .lab-term__prompt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem var(--space-4);
+    border-block-start: 1px solid var(--border-subtle);
+    background-color: var(--surface-elevated);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .lab-term__ps1 {
+    flex-shrink: 0;
+    color: var(--ink-muted);
+  }
+
+  .lab-term__user {
+    color: var(--accent-text);
+  }
+
+  .lab-term__path {
+    color: var(--ink-primary);
+  }
+
+  .lab-term__input {
+    flex: 1;
+    min-inline-size: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    outline: none;
+
+    &::placeholder {
+      color: var(--ink-muted);
+      opacity: 0.6;
+    }
+  }
+
+  /* =========================================================
+     HAMMERHEAD HUNT PLAYABLE RETRO ARCADE (/lab)
+     ========================================================= */
+  .hunt-cabinet {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .hunt-cabinet__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block-end: var(--space-3);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .hunt-cabinet__title-wrap {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .hunt-cabinet__sub {
+    font-size: var(--text-xs);
+    color: var(--ink-secondary);
+  }
+
+  .hunt-cabinet__hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .hunt-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.55rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background-color: var(--surface-page);
+
+    & strong {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+  }
+
+  .hunt-stat--lives {
+    color: #ef4444;
+    letter-spacing: 0.08em;
+  }
+
+  .hunt-stage {
+    position: relative;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-page);
+    overflow: hidden;
+  }
+
+  .hunt-canvas {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 640 / 340;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  .hunt-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    text-align: center;
+    background-color: rgba(9, 9, 11, 0.8);
+    backdrop-filter: blur(4px);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .hunt-overlay__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--accent-text);
+  }
+
+  .hunt-overlay__title {
+    font-family: var(--font-mono);
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.65rem);
+    letter-spacing: 0.06em;
+    color: var(--ink-primary);
+  }
+
+  .hunt-overlay__desc {
+    font-size: var(--text-xs);
+    line-height: 1.65;
+    max-inline-size: 46ch;
+    color: var(--ink-secondary);
+  }
+
+  .hunt-cabinet__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .hunt-cabinet__controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  /* Message in a Bottle / Live Supabase Guestbook (/lab) */
+  .bottle-board__header {
+    align-items: center;
+    margin-block-end: 0;
+  }
+
+  .bottle-board__title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .bottle-board__mode {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.12rem;
+    padding-inline: 0.45rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--accent-signal) 38%, var(--border-subtle));
+    background-color: color-mix(in oklab, var(--accent-signal) 10%, var(--surface-page));
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    color: var(--accent-text);
+  }
+
+  .bottle-form {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    background-color: var(--surface-inset);
+  }
+
+  .bottle-honeypot {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+  }
+
+  .bottle-form__row {
+    display: grid;
+    gap: var(--space-4);
+
+    @media (width >= 40rem) {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  .bottle-field {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .bottle-field__label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .bottle-field__label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  .bottle-field__req {
+    color: var(--accent-text);
+  }
+
+  .bottle-field__counter {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+  }
+
+  .bottle-input,
+  .bottle-textarea {
+    inline-size: 100%;
+    font-family: var(--font-mono);
+    font-size: max(1rem, 0.86rem);
+    line-height: 1.5;
+    color: var(--ink-primary);
+    background-color: var(--surface-page);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding-block: 0.62rem;
+    padding-inline: 0.78rem;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+
+    &::placeholder {
+      color: var(--ink-muted);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-signal);
+      outline-offset: 2px;
+      border-color: var(--accent-signal);
+    }
+
+    &:user-invalid,
+    &[aria-invalid='true'] {
+      border-color: #ef4444;
+    }
+  }
+
+  .bottle-input {
+    min-block-size: 2.85rem;
+  }
+
+  .bottle-textarea {
+    min-block-size: 5.5rem;
+    resize: vertical;
+  }
+
+  .bottle-field__hint {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+  }
+
+  .bottle-field:has([aria-invalid='true']) .bottle-field__hint {
+    color: #f87171;
+  }
+
+  .bottle-stamps {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .bottle-stamps legend {
+    padding: 0;
+  }
+
+  .bottle-stamps__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .bottle-stamp {
+    position: relative;
+  }
+
+  .bottle-stamp__input {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+
+  .bottle-stamp__label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.38rem;
+    inline-size: 100%;
+    min-block-size: 2.65rem;
+    padding-inline: 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-page);
+    color: var(--ink-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+  }
+
+  .bottle-stamp input:checked + .bottle-stamp__label {
+    border-color: color-mix(in oklab, var(--accent-signal) 65%, var(--border-strong));
+    background-color: color-mix(in oklab, var(--accent-signal) 13%, var(--surface-page));
+    color: var(--ink-primary);
+  }
+
+  .bottle-stamp input:focus-visible + .bottle-stamp__label {
+    outline: 2px solid var(--accent-signal);
+    outline-offset: 2px;
+  }
+
+  .bottle-form__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .bottle-status {
+    min-block-size: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-secondary);
+
+    &[data-state='error'] {
+      color: #f87171;
+    }
+
+    &[data-state='ok'] {
+      color: var(--accent-text);
+    }
+  }
+
+  .bottle-submit {
+    min-block-size: 2.75rem;
+    padding-inline: 1.2rem;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+  }
+
+  .bottle-feed {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    max-block-size: 25rem;
+    overflow-y: auto;
+    padding-inline-end: 0.15rem;
+  }
+
+  .bottle-empty {
+    padding: var(--space-4);
+    border: 1px dashed var(--border-subtle);
+    border-radius: 10px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  .bottle-card {
+    display: grid;
+    gap: 0.5rem;
+    padding: var(--space-4);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    background-color: var(--surface-inset);
+    transition: border-color var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      border-color: var(--border-strong);
+    }
+  }
+
+  .bottle-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem var(--space-3);
+  }
+
+  .bottle-card__who {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .bottle-card__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-block: 0.12rem;
+    padding-inline: 0.45rem;
+    border-radius: 5px;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-page);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-secondary);
+  }
+
+  .bottle-card__tag--shark {
+    border-color: color-mix(in oklab, var(--accent-signal) 42%, var(--border-subtle));
+    color: var(--accent-text);
+  }
+
+  .bottle-card__tag--dev {
+    border-color: rgba(56, 189, 248, 0.38);
+    color: #7dd3fc;
+  }
+
+  .bottle-card__tag--wave {
+    border-color: rgba(167, 139, 250, 0.38);
+    color: #c4b5fd;
+  }
+
+  .bottle-card__author {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .bottle-card__date {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+  }
+
+  .bottle-card__msg {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
