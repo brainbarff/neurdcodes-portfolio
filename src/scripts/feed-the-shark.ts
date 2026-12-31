@@ -1,4 +1,5 @@
 import { readSupabaseConfig, supabaseGet, supabaseRpc } from './lib/supabase-rest';
+import { getActiveSeason, type ActiveSeason } from './lib/seasons';
 
 interface GrowthStage {
   readonly level: number;
@@ -161,6 +162,33 @@ const REMORA_PALETTE: Record<string, string> = {
   e: '#09090b',
 };
 
+const SANTA_HAT_SPRITE = [
+  '.....ww',
+  '...rrrw',
+  '..rrrr.',
+  '.rrrrr.',
+  'wwwwwww',
+] as const;
+
+const SANTA_HAT_PALETTE: Record<string, string> = {
+  r: '#dc2626',
+  w: '#f8fafc',
+};
+
+const PARTY_HAT_SPRITE = [
+  '...p...',
+  '...y...',
+  '..yby..',
+  '.yyyyy.',
+  'bbyyybb',
+] as const;
+
+const PARTY_HAT_PALETTE: Record<string, string> = {
+  p: '#f472b6',
+  y: '#facc15',
+  b: '#38bdf8',
+};
+
 const BLOOD_PALETTE = ['#ef4444', '#dc2626', '#b91c1c', '#991b1b', '#f87171'] as const;
 
 const CUTE_BEG_LINES = ['feed me?', 'snack pls?', 'hungry...', 'got fish?'] as const;
@@ -312,6 +340,26 @@ function initFeedTheShark(): void {
   let pendingSync = 0;
   let syncTimer: number | null = null;
   let daytime = isManilaDaytime();
+  let activeSeason: ActiveSeason = getActiveSeason();
+
+  window.addEventListener('neurdcodes:season-change', (ev) => {
+    const detail = (ev as CustomEvent<{ active: ActiveSeason }>).detail;
+    if (detail?.active) {
+      activeSeason = detail.active;
+      needsStaticFrame = true;
+      if (activeSeason === 'birthday' && subEl) {
+        subEl.textContent = `Happy Birthday, Luiz! Toss ${sharkName} a birthday treat!`;
+      } else if (activeSeason === 'halloween' && subEl) {
+        subEl.textContent = `Spooky waters... ${sharkName} turned spectral for Halloween!`;
+      } else if (activeSeason === 'christmas' && subEl) {
+        subEl.textContent = `Festive reef! ${sharkName} is wearing a Santa hat for Christmas.`;
+      } else if (activeSeason === 'cny' && subEl) {
+        subEl.textContent = `Kung Hei Fat Choi! Lucky crimson lanterns glow above ${sharkName}'s tank.`;
+      } else if (activeSeason === 'new-year' && subEl) {
+        subEl.textContent = `Happy New Year! Golden champagne bubbles fill ${sharkName}'s tank.`;
+      }
+    }
+  });
 
   try {
     total = Number.parseInt(localStorage.getItem(LOCAL_TOTAL_KEY) || '0', 10) || 0;
@@ -864,12 +912,24 @@ function initFeedTheShark(): void {
       c.translate(Math.round(pet.x), Math.round(pet.y + bob));
       c.rotate(wiggle);
 
-      if (currentStage.level === 5) {
+      if (activeSeason === 'halloween') {
+        c.filter = 'grayscale(1) contrast(1.55) brightness(1.38)';
+        c.shadowColor = 'rgba(244, 244, 245, 0.55)';
+        c.shadowBlur = 14;
+      } else if (currentStage.level === 5) {
         c.shadowColor = 'rgba(220, 38, 38, 0.48)';
         c.shadowBlur = 16;
       }
 
       c.drawImage(frontImg, Math.round(-drawW / 2), Math.round(-drawH / 2), drawW, drawH);
+      c.filter = 'none';
+      c.shadowBlur = 0;
+
+      if (activeSeason === 'christmas') {
+        drawSpriteGrid(c, SANTA_HAT_SPRITE, SANTA_HAT_PALETTE, 0, Math.round(-drawH * 0.48), 2);
+      } else if (activeSeason === 'birthday' || activeSeason === 'new-year') {
+        drawSpriteGrid(c, PARTY_HAT_SPRITE, PARTY_HAT_PALETTE, 0, Math.round(-drawH * 0.5), 2);
+      }
       c.restore();
 
       if (isStaring && pet.stareText && bubbleAlpha > 0.08) {
@@ -903,7 +963,11 @@ function initFeedTheShark(): void {
     c.scale(pet.facing, 1);
     c.rotate(pet.pitch + bitePitch);
 
-    if (currentStage.level === 5) {
+    if (activeSeason === 'halloween') {
+      c.filter = 'grayscale(1) contrast(1.55) brightness(1.35)';
+      c.shadowColor = 'rgba(244, 244, 245, 0.52)';
+      c.shadowBlur = 12;
+    } else if (currentStage.level === 5) {
       c.shadowColor = 'rgba(185, 28, 28, 0.32)';
       c.shadowBlur = 10;
     }
@@ -924,6 +988,38 @@ function initFeedTheShark(): void {
     c.restore();
 
     c.drawImage(sideImg, srcTailW, 0, srcBodyW, sideImg.naturalHeight, jointX, oy, dstBodyW, drawH);
+    c.filter = 'none';
+    c.shadowBlur = 0;
+
+    // Seasonal accessories & skeletal ribs directly on the swimming pixel shark
+    if (activeSeason === 'halloween') {
+      c.fillStyle = 'rgba(244, 244, 245, 0.85)';
+      const ribY = -2;
+      for (let r = 0; r < 4; r++) {
+        c.fillRect(Math.round(-drawW * 0.08 + r * 6), ribY - 4, 2, 8);
+      }
+      // Glowing hollow orange eye
+      c.fillStyle = '#fb923c';
+      c.fillRect(Math.round(drawW * 0.24), Math.round(-drawH * 0.08), 3, 3);
+    } else if (activeSeason === 'christmas') {
+      drawSpriteGrid(
+        c,
+        SANTA_HAT_SPRITE,
+        SANTA_HAT_PALETTE,
+        Math.round(drawW * 0.16),
+        Math.round(-drawH * 0.36),
+        currentStage.level >= 4 ? 3 : 2
+      );
+    } else if (activeSeason === 'birthday' || activeSeason === 'new-year') {
+      drawSpriteGrid(
+        c,
+        PARTY_HAT_SPRITE,
+        PARTY_HAT_PALETTE,
+        Math.round(drawW * 0.16),
+        Math.round(-drawH * 0.38),
+        currentStage.level >= 4 ? 3 : 2
+      );
+    }
     c.restore();
   }
 
@@ -1039,10 +1135,76 @@ function initFeedTheShark(): void {
       crab.dir < 0
     );
 
-    // Rising pixel air bubbles
-    c.fillStyle = 'rgba(186, 230, 253, 0.17)';
+    // Rising pixel air bubbles (champagne gold for New Year/CNY/Birthday, icy for Christmas, eerie for Halloween)
+    c.fillStyle =
+      activeSeason === 'new-year' || activeSeason === 'cny' || activeSeason === 'birthday'
+        ? 'rgba(250, 204, 21, 0.28)'
+        : activeSeason === 'halloween'
+          ? 'rgba(251, 146, 60, 0.24)'
+          : activeSeason === 'valentines'
+            ? 'rgba(251, 113, 133, 0.26)'
+            : 'rgba(186, 230, 253, 0.17)';
     for (const b of bubbles) {
       c.fillRect(Math.round(b.x), Math.round(b.y), b.size, b.size);
+    }
+
+    // Seasonal tank corner FX (Halloween cobwebs + hanging spider, Christmas frosted gift rim, CNY lantern glow)
+    if (activeSeason === 'halloween') {
+      c.save();
+      c.strokeStyle = 'rgba(228, 228, 231, 0.25)';
+      c.lineWidth = 1;
+      // Top-left mini cobweb
+      c.beginPath();
+      c.moveTo(0, 0); c.lineTo(44, 14);
+      c.moveTo(0, 0); c.lineTo(30, 34);
+      c.moveTo(0, 0); c.lineTo(12, 46);
+      c.moveTo(22, 7); c.quadraticCurveTo(16, 18, 6, 23);
+      c.moveTo(38, 12); c.quadraticCurveTo(28, 30, 10, 40);
+      c.stroke();
+      // Tiny swaying pixel spider hanging on the right
+      const spX = tankW - 26;
+      const spY = 58 + Math.round(Math.sin(timeSec * 2.1) * 5);
+      c.beginPath();
+      c.moveTo(spX, 0); c.lineTo(spX, spY);
+      c.stroke();
+      c.fillStyle = '#e4e4e7';
+      c.fillRect(spX - 2, spY, 4, 4);
+      c.fillStyle = '#fb923c';
+      c.fillRect(spX - 1, spY + 1, 1, 1);
+      c.fillRect(spX + 1, spY + 1, 1, 1);
+      c.restore();
+    } else if (activeSeason === 'christmas') {
+      // Frosted snow cap along tank top + subtle red/gold gift-wrap dashes
+      c.fillStyle = 'rgba(248, 250, 252, 0.14)';
+      c.fillRect(0, 36, tankW, 3);
+      c.fillStyle = 'rgba(220, 38, 38, 0.32)';
+      for (let gx = 0; gx < tankW; gx += 24) {
+        c.fillRect(gx, 0, 10, 2);
+      }
+      c.fillStyle = 'rgba(250, 204, 21, 0.35)';
+      for (let gx = 12; gx < tankW; gx += 24) {
+        c.fillRect(gx, 0, 6, 2);
+      }
+    } else if (activeSeason === 'cny') {
+      const g = c.createRadialGradient(tankW * 0.5, 0, 8, tankW * 0.5, 0, tankW * 0.55);
+      g.addColorStop(0, 'rgba(220, 38, 38, 0.18)');
+      g.addColorStop(0.5, 'rgba(245, 158, 11, 0.08)');
+      g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      c.fillStyle = g;
+      c.fillRect(0, 0, tankW, tankH * 0.55);
+    } else if (activeSeason === 'ph-day') {
+      c.fillStyle = 'rgba(37, 99, 235, 0.35)';
+      c.fillRect(0, 0, Math.round(tankW * 0.34), 2);
+      c.fillStyle = 'rgba(250, 204, 21, 0.45)';
+      c.fillRect(Math.round(tankW * 0.34), 0, Math.round(tankW * 0.32), 2);
+      c.fillStyle = 'rgba(220, 38, 38, 0.35)';
+      c.fillRect(Math.round(tankW * 0.66), 0, Math.round(tankW * 0.34), 2);
+    } else if (activeSeason === 'valentines') {
+      const g = c.createRadialGradient(tankW * 0.5, tankH * 0.3, 10, tankW * 0.5, tankH * 0.3, tankW * 0.5);
+      g.addColorStop(0, 'rgba(244, 63, 94, 0.1)');
+      g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      c.fillStyle = g;
+      c.fillRect(0, 0, tankW, tankH);
     }
   }
 

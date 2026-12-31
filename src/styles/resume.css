@@ -243,6 +243,9 @@
     .resume-toolbar,
     .resume-footnote,
     #accent-preview-bar,
+    .season-canvas,
+    .season-corners,
+    .season-popover,
     .crt-gate,
     .crt-shatter {
       display: none !important;

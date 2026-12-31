@@ -1,0 +1,138 @@
+---
+import { SEASON_CATALOG } from '@scripts/lib/seasons';
+
+const holidays = SEASON_CATALOG.filter((s) => s.group === 'holiday');
+const seasons = SEASON_CATALOG.filter((s) => s.group === 'season');
+---
+
+<!-- Ambient Full-Viewport Seasonal Particle Canvas (pointer-events: none, reduced-motion aware) -->
+<canvas class="season-canvas" data-season-canvas aria-hidden="true"></canvas>
+
+<!-- Subtle Architectural Corner Decorations (shown only when matching holiday is active) -->
+<div class="season-corners" aria-hidden="true">
+  <!-- HALLOWEEN: Monochrome HUD Cobwebs + Swaying Hanging Spider -->
+  <svg class="season-corner season-corner--tl season-only--halloween" viewBox="0 0 180 180" width="180" height="180" fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M0 0 L165 18 M0 0 L140 68 M0 0 L98 118 M0 0 L48 152 M0 0 L14 170" opacity="0.32" />
+    <path d="M28 3 Q24 22 4 28" opacity="0.28" />
+    <path d="M62 7 Q54 44 8 62" opacity="0.25" />
+    <path d="M100 11 Q86 72 11 100" opacity="0.22" />
+    <path d="M140 15 Q120 100 13 138" opacity="0.18" />
+  </svg>
+
+  <svg class="season-corner season-corner--tr season-only--halloween" viewBox="0 0 190 250" width="190" height="250" fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M190 0 L25 18 M190 0 L52 72 M190 0 L96 122 M190 0 L142 156 M190 0 L176 172" opacity="0.32" />
+    <path d="M160 3 Q165 24 186 28" opacity="0.28" />
+    <path d="M126 7 Q134 46 182 64" opacity="0.25" />
+    <path d="M88 11 Q104 74 179 102" opacity="0.22" />
+    <path d="M48 15 Q72 102 177 140" opacity="0.18" />
+    <!-- Delicate hanging silk thread + monochrome spider -->
+    <g class="season-spider">
+      <line x1="124" y1="62" x2="124" y2="188" stroke-width="0.9" opacity="0.45" />
+      <g transform="translate(124, 194)">
+        <ellipse cx="0" cy="4" rx="4.2" ry="5.4" fill="var(--surface-page)" stroke="currentColor" stroke-width="1.2" />
+        <circle cx="0" cy="-3.2" r="2.5" fill="var(--surface-page)" stroke="currentColor" stroke-width="1.2" />
+        <path d="M-2.2 -3 L-9 -8 L-12 -3 M-2.5 -1 L-10 -2 L-13 4 M-2.5 2 L-9 5 L-12 11 M-2 5 L-7 10 L-9 15" stroke-width="1.05" />
+        <path d="M2.2 -3 L9 -8 L12 -3 M2.5 -1 L10 -2 L13 4 M2.5 2 L9 5 L12 11 M2 5 L7 10 L9 15" stroke-width="1.05" />
+        <circle cx="-1" cy="-4.2" r="0.6" fill="#ef4444" stroke="none" />
+        <circle cx="1" cy="-4.2" r="0.6" fill="#ef4444" stroke="none" />
+      </g>
+    </g>
+  </svg>
+
+  <!-- CHINESE NEW YEAR: Minimalist Hanging Crimson & Gold Paper Lanterns -->
+  <svg class="season-corner season-corner--tl season-only--cny" viewBox="0 0 110 170" width="110" height="170" fill="none">
+    <g class="season-lantern">
+      <line x1="42" y1="0" x2="42" y2="34" stroke="#f59e0b" stroke-width="1.4" opacity="0.8" />
+      <rect x="33" y="34" width="18" height="5" rx="1.5" fill="#f59e0b" />
+      <ellipse cx="42" cy="64" rx="22" ry="26" fill="rgba(220,38,38,0.22)" stroke="#ef4444" stroke-width="1.4" />
+      <ellipse cx="42" cy="64" rx="11" ry="25" stroke="#f59e0b" stroke-width="0.9" opacity="0.65" />
+      <line x1="42" y1="39" x2="42" y2="89" stroke="#f59e0b" stroke-width="0.9" opacity="0.6" />
+      <rect x="34" y="89" width="16" height="5" rx="1.5" fill="#f59e0b" />
+      <path d="M42 94 L42 124 M38 94 L35 118 M46 94 L49 118" stroke="#f59e0b" stroke-width="1.2" opacity="0.78" />
+    </g>
+  </svg>
+
+  <svg class="season-corner season-corner--tr season-only--cny" viewBox="0 0 110 170" width="110" height="170" fill="none">
+    <g class="season-lantern season-lantern--delay">
+      <line x1="68" y1="0" x2="68" y2="42" stroke="#f59e0b" stroke-width="1.4" opacity="0.8" />
+      <rect x="59" y="42" width="18" height="5" rx="1.5" fill="#f59e0b" />
+      <ellipse cx="68" cy="72" rx="22" ry="26" fill="rgba(220,38,38,0.22)" stroke="#ef4444" stroke-width="1.4" />
+      <ellipse cx="68" cy="72" rx="11" ry="25" stroke="#f59e0b" stroke-width="0.9" opacity="0.65" />
+      <line x1="68" y1="47" x2="68" y2="97" stroke="#f59e0b" stroke-width="0.9" opacity="0.6" />
+      <rect x="60" y="97" width="16" height="5" rx="1.5" fill="#f59e0b" />
+      <path d="M68 102 L68 132 M64 102 L61 126 M72 102 L75 126" stroke="#f59e0b" stroke-width="1.2" opacity="0.78" />
+    </g>
+  </svg>
+
+  <!-- CHRISTMAS: Gift-Wrap Corner Ribbons -->
+  <svg class="season-corner season-corner--tl season-only--christmas" viewBox="0 0 140 140" width="140" height="140" fill="none">
+    <path d="M0 44 L44 0 L62 0 L0 62 Z" fill="rgba(220,38,38,0.24)" stroke="rgba(248,113,113,0.45)" stroke-width="1" />
+    <path d="M0 53 L53 0" stroke="#facc15" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65" />
+  </svg>
+  <svg class="season-corner season-corner--tr season-only--christmas" viewBox="0 0 140 140" width="140" height="140" fill="none">
+    <path d="M140 44 L96 0 L78 0 L140 62 Z" fill="rgba(220,38,38,0.24)" stroke="rgba(248,113,113,0.45)" stroke-width="1" />
+    <path d="M140 53 L87 0" stroke="#facc15" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65" />
+  </svg>
+</div>
+
+<!-- Native Popover Panel for Live Season / Holiday Override -->
+<div id="season-popover" popover="auto" class="season-popover" data-season-popover>
+  <div class="season-popover__head">
+    <div>
+      <p class="season-popover__title">Calendar Themes</p>
+      <p class="season-popover__sub" data-season-status>Auto-synced to Manila calendar</p>
+    </div>
+    <button
+      type="button"
+      class="school-popover__close"
+      popovertarget="season-popover"
+      popovertargetaction="hide"
+      aria-label="Close calendar theme picker"
+    >
+      ×
+    </button>
+  </div>
+
+  <div class="season-popover__top-row">
+    <button type="button" class="season-chip season-chip--wide" data-season-pick="auto">
+      <span>⏱ Auto (IRL Calendar)</span>
+    </button>
+    <button type="button" class="season-chip season-chip--wide" data-season-pick="none">
+      <span>○ Classic (Off)</span>
+    </button>
+  </div>
+
+  <div class="season-popover__section">
+    <p class="season-popover__group">Holidays &amp; Special Dates</p>
+    <div class="season-popover__grid">
+      {
+        holidays.map((item) => (
+          <button type="button" class="season-chip" data-season-pick={item.id}>
+            <span class="season-chip__name">
+              <span aria-hidden="true">{item.icon}</span>
+              <span>{item.shortLabel}</span>
+            </span>
+            <span class="season-chip__date">{item.dates}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="season-popover__section">
+    <p class="season-popover__group">Seasons</p>
+    <div class="season-popover__grid season-popover__grid--4">
+      {
+        seasons.map((item) => (
+          <button type="button" class="season-chip" data-season-pick={item.id}>
+            <span class="season-chip__name">
+              <span aria-hidden="true">{item.icon}</span>
+              <span>{item.shortLabel}</span>
+            </span>
+            <span class="season-chip__date">{item.dates}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</div>

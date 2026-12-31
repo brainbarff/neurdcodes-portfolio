@@ -1,4 +1,5 @@
 import { applyAccentTheme } from './lib/accent';
+import { applySeasonPreference, getSeasonMeta, type SeasonPreference } from './lib/seasons';
 
 function initCommandPalette(): void {
   const dialog = document.querySelector<HTMLDialogElement>('[data-cmd-palette]');
@@ -112,6 +113,16 @@ function initCommandPalette(): void {
       applyAccentTheme(target, glow, true);
       if (statusEl) {
         statusEl.textContent = `Switched to ${item.querySelector('.cmd-palette__item-label')?.textContent ?? target}`;
+      }
+      window.setTimeout(closePalette, 360);
+      return;
+    }
+
+    if (kind === 'season') {
+      const resolved = applySeasonPreference(target as SeasonPreference, true);
+      const meta = getSeasonMeta(resolved);
+      if (statusEl) {
+        statusEl.textContent = target === 'auto' ? `Auto calendar: ${meta.label}` : `Theme: ${meta.label}`;
       }
       window.setTimeout(closePalette, 360);
     }

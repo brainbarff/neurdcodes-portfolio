@@ -4,11 +4,11 @@ import { KENJIS_KITCHEN } from '@data/projects';
 
 interface PaletteAction {
   readonly id: string;
-  readonly group: 'Navigate' | 'Quick Actions' | 'System';
+  readonly group: 'Navigate' | 'Quick Actions' | 'System' | 'Calendar Themes';
   readonly label: string;
   readonly hint: string;
   readonly keywords: string;
-  readonly kind: 'link' | 'external' | 'copy' | 'gate' | 'accent';
+  readonly kind: 'link' | 'external' | 'copy' | 'gate' | 'accent' | 'season';
   readonly target: string;
   readonly glow?: string;
 }
@@ -33,9 +33,23 @@ const ACTIONS: readonly PaletteAction[] = [
   { id: 'acc-crimson', group: 'System', label: 'Accent: Crimson', hint: '#ef4444', keywords: 'theme color bright red', kind: 'accent', target: '#ef4444', glow: 'rgba(239,68,68,0.06)' },
   { id: 'acc-cobalt', group: 'System', label: 'Accent: Cobalt', hint: '#4f8ff7', keywords: 'theme color navy blue', kind: 'accent', target: '#4f8ff7', glow: 'rgba(79,143,247,0.065)' },
   { id: 'acc-purple', group: 'System', label: 'Accent: Purple', hint: '#8b5cf6', keywords: 'theme color electric violet', kind: 'accent', target: '#8b5cf6', glow: 'rgba(139,92,246,0.065)' },
+
+  { id: 'sea-auto', group: 'Calendar Themes', label: 'Season: Auto (IRL Calendar)', hint: 'Asia/Manila', keywords: 'holiday season theme calendar auto reset', kind: 'season', target: 'auto' },
+  { id: 'sea-none', group: 'Calendar Themes', label: 'Season: Classic HUD (Off)', hint: 'Minimal', keywords: 'holiday season off none classic default', kind: 'season', target: 'none' },
+  { id: 'sea-birthday', group: 'Calendar Themes', label: "Holiday: Luiz's Birthday", hint: 'Mar 23', keywords: 'birthday cake party march 23 celebration', kind: 'season', target: 'birthday' },
+  { id: 'sea-halloween', group: 'Calendar Themes', label: 'Holiday: Halloween', hint: 'Skeleton Shark', keywords: 'halloween spooky skeleton spider cobweb october', kind: 'season', target: 'halloween' },
+  { id: 'sea-christmas', group: 'Calendar Themes', label: 'Holiday: Christmas', hint: 'Gift Wrap & Snow', keywords: 'christmas xmas santa gift snow december', kind: 'season', target: 'christmas' },
+  { id: 'sea-new-year', group: 'Calendar Themes', label: "Holiday: New Year's", hint: 'Fireworks', keywords: 'new year fireworks gold champagne celebration', kind: 'season', target: 'new-year' },
+  { id: 'sea-cny', group: 'Calendar Themes', label: 'Holiday: Chinese New Year', hint: 'Lunar Lanterns', keywords: 'chinese lunar new year lanterns red gold cny', kind: 'season', target: 'cny' },
+  { id: 'sea-valentines', group: 'Calendar Themes', label: "Holiday: Valentine's Day", hint: 'Feb 14', keywords: 'valentine heart love rose february', kind: 'season', target: 'valentines' },
+  { id: 'sea-ph-day', group: 'Calendar Themes', label: 'Holiday: PH Independence Day', hint: 'Jun 12', keywords: 'philippines independence june 12 flag heritage', kind: 'season', target: 'ph-day' },
+  { id: 'sea-spring', group: 'Calendar Themes', label: 'Season: Spring', hint: 'Blossoms', keywords: 'spring cherry blossom petals', kind: 'season', target: 'spring' },
+  { id: 'sea-summer', group: 'Calendar Themes', label: 'Season: Summer', hint: 'Sunlit Reef', keywords: 'summer sun warm reef', kind: 'season', target: 'summer' },
+  { id: 'sea-autumn', group: 'Calendar Themes', label: 'Season: Autumn', hint: 'Amber Leaves', keywords: 'autumn fall leaves amber', kind: 'season', target: 'autumn' },
+  { id: 'sea-winter', group: 'Calendar Themes', label: 'Season: Winter', hint: 'Frost', keywords: 'winter snow cold frost', kind: 'season', target: 'winter' },
 ] as const;
 
-const GROUPS = ['Navigate', 'Quick Actions', 'System'] as const;
+const GROUPS = ['Navigate', 'Quick Actions', 'System', 'Calendar Themes'] as const;
 ---
 
 <dialog

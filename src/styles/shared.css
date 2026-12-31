@@ -1741,4 +1741,322 @@
   .accent-bar.is-collapsed .accent-bar__label,
   .accent-bar.is-collapsed .accent-bar__btn,
   .accent-bar.is-collapsed .accent-bar__collapse { display: none; }
+
+  .accent-bar__sep {
+    inline-size: 1px;
+    block-size: 14px;
+    background-color: #27272a;
+    margin-inline: 2px;
+    flex-shrink: 0;
+  }
+
+  .accent-bar__season {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid #27272a;
+    background: #18181b;
+    color: #e4e4e7;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      border-color: var(--accent-signal);
+      color: var(--ink-primary);
+    }
+  }
+
+  /* =========================================================
+     CALENDAR / SEASONAL THEMES & OVERRIDE POPOVER
+     ========================================================= */
+  .season-canvas {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .season-corners {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    overflow: hidden;
+  }
+
+  .season-corner {
+    position: absolute;
+    display: none;
+    color: var(--ink-primary);
+  }
+
+  .season-corner--tl {
+    inset-block-start: 0;
+    inset-inline-start: 0;
+  }
+
+  .season-corner--tr {
+    inset-block-start: 0;
+    inset-inline-end: 0;
+  }
+
+  :root[data-season='halloween'] .season-only--halloween,
+  :root[data-season='cny'] .season-only--cny,
+  :root[data-season='christmas'] .season-only--christmas {
+    display: block;
+  }
+
+  @keyframes season-spider-sway {
+    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+    50% { transform: translateY(7px) rotate(1.5deg); }
+  }
+
+  @keyframes season-lantern-sway {
+    0%, 100% { transform: rotate(-2.5deg); }
+    50% { transform: rotate(2.5deg); }
+  }
+
+  .season-spider {
+    transform-origin: 124px 62px;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: season-spider-sway 4.4s ease-in-out infinite;
+    }
+  }
+
+  .season-lantern {
+    transform-origin: 50% 0%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: season-lantern-sway 5.2s ease-in-out infinite;
+    }
+  }
+
+  .season-lantern--delay {
+    animation-delay: -2.4s;
+  }
+
+  /* Seasonal Overlays on Right-Side Scroll-Hunter Great Hammerhead */
+  .shark__skeleton,
+  .shark__santa-hat,
+  .shark__party-hat {
+    display: none;
+  }
+
+  :root[data-season='halloween'] .shark__skeleton {
+    display: block;
+  }
+
+  :root[data-season='halloween'] .side-scroll-track__shark {
+    color: #f4f4f5;
+    filter: drop-shadow(0 0 8px rgba(244, 244, 245, 0.36));
+  }
+
+  :root[data-season='christmas'] .shark__santa-hat {
+    display: block;
+  }
+
+  :root[data-season='birthday'] .shark__party-hat,
+  :root[data-season='new-year'] .shark__party-hat {
+    display: block;
+  }
+
+  /* Christmas Gift-Wrap Striped Ribbon on the Shark Scroll Rail */
+  :root[data-season='christmas'] .side-scroll-track__rail {
+    inline-size: 4px;
+    border-radius: 999px;
+    background: repeating-linear-gradient(
+      135deg,
+      #dc2626 0px,
+      #dc2626 6px,
+      #f8fafc 6px,
+      #f8fafc 10px,
+      #16a34a 10px,
+      #16a34a 16px,
+      #facc15 16px,
+      #facc15 18px
+    );
+    opacity: 0.85;
+  }
+
+  :root[data-season='christmas'] .side-scroll-track__wake {
+    background: linear-gradient(180deg, rgba(250, 204, 21, 0.75), rgba(248, 250, 252, 0.9));
+  }
+
+  :root[data-season='christmas'] .scroll-checkpoint__bait {
+    color: #facc15;
+    filter: drop-shadow(0 0 5px rgba(220, 38, 38, 0.5));
+  }
+
+  :root[data-season='cny'] .side-scroll-track__rail {
+    background: linear-gradient(180deg, rgba(239, 68, 68, 0.65), rgba(245, 158, 11, 0.75), rgba(239, 68, 68, 0.65));
+  }
+
+  :root[data-season='new-year'] .side-scroll-track__rail,
+  :root[data-season='birthday'] .side-scroll-track__rail {
+    background: linear-gradient(180deg, rgba(250, 204, 21, 0.55), rgba(56, 189, 248, 0.5), rgba(250, 204, 21, 0.55));
+  }
+
+  :root[data-season='ph-day'] .side-scroll-track__rail {
+    inline-size: 2.5px;
+    background: linear-gradient(180deg, #2563eb 0%, #2563eb 38%, #facc15 50%, #dc2626 62%, #dc2626 100%);
+  }
+
+  /* Native Popover Panel for Calendar Theme Override */
+  .season-popover {
+    inline-size: min(100% - var(--space-5), 25rem);
+    margin: auto;
+    padding: var(--space-5);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface-elevated);
+    color: var(--ink-primary);
+    box-shadow: 0 24px 64px color-mix(in oklab, black 62%, transparent);
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 200ms;
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateY(8px) scale(0.97);
+    }
+
+    &::backdrop {
+      background-color: transparent;
+      transition-property: background-color, display, overlay;
+      transition-duration: 200ms;
+      transition-timing-function: var(--ease-out);
+      transition-behavior: allow-discrete;
+    }
+
+    &:popover-open {
+      display: grid;
+      gap: var(--space-4);
+      opacity: 1;
+
+      @starting-style {
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(0) scale(1);
+
+        @starting-style {
+          transform: translateY(8px) scale(0.97);
+        }
+      }
+
+      &::backdrop {
+        background-color: color-mix(in oklab, black 52%, transparent);
+        backdrop-filter: blur(4px);
+
+        @starting-style {
+          background-color: transparent;
+        }
+      }
+    }
+  }
+
+  .season-popover__head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .season-popover__title {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .season-popover__sub {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    margin-block-start: 0.15rem;
+  }
+
+  .season-popover__top-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .season-popover__section {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .season-popover__group {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .season-popover__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.42rem;
+  }
+
+  .season-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.12rem;
+    padding: 0.46rem 0.62rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-page);
+    color: var(--ink-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    &[data-active] {
+      border-color: color-mix(in oklab, var(--accent-signal) 70%, var(--border-strong));
+      background-color: color-mix(in oklab, var(--accent-signal) 13%, var(--surface-page));
+      color: var(--ink-primary);
+    }
+  }
+
+  .season-chip--wide {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding-block: 0.52rem;
+  }
+
+  .season-chip__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--ink-primary);
+  }
+
+  .season-chip__date {
+    font-size: 0.62rem;
+    color: var(--ink-muted);
+  }
 }
