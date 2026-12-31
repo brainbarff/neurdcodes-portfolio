@@ -3,6 +3,7 @@ export interface ResumeCertification {
   readonly issuer: string;
   readonly detail?: string;
   readonly date: string;
+  readonly url?: string;
 }
 
 export interface ResumeInvolvement {
@@ -58,7 +59,7 @@ export const RESUME_META = {
     },
     {
       label: 'Cloud & Enterprise Systems',
-      items: ['AWS Fundamentals', 'SAP Business One', 'ERP Concepts'],
+      items: ['AWS Cloud Foundations', 'SAP Business One', 'ERP Concepts'],
     },
     {
       label: 'Productivity Tools',
@@ -66,6 +67,13 @@ export const RESUME_META = {
     },
   ] as readonly ResumeExtraSkillGroup[],
   certifications: [
+    {
+      title: 'AWS Academy Graduate — Cloud Foundations',
+      issuer: 'AWS Academy',
+      detail: 'Training Badge, 20 hours completed',
+      date: 'December 14, 2026',
+      url: 'https://www.credly.com/go/siNAiMJS',
+    },
     {
       title: 'SAP Business One Training',
       issuer: 'ERP Fundamentals',

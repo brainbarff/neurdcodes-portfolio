@@ -89,14 +89,22 @@ const hasCreds = certifications.length > 0 || involvement.length > 0;
         >
           <h4 class="edu-tabs__heading">
             <span>Training, Awards &amp; Involvement</span>{' '}
-            <span class="edu-tabs__school">@ Oracle · SAP · STI</span>
+            <span class="edu-tabs__school">@ AWS · Oracle · SAP · STI</span>
           </h4>
-          <p class="edu-tabs__period">2023 – 2025 · Verified credentials &amp; campus involvement</p>
+          <p class="edu-tabs__period">2023 – 2026 · Verified credentials &amp; campus involvement</p>
           <ul class="edu-tabs__bullets">
             {certifications.map((cert) => (
               <li>
                 <strong>{cert.title}</strong> ({cert.date}) — {cert.issuer}
                 {cert.detail ? `. ${cert.detail}` : ''}
+                {cert.url && (
+                  <>
+                    {' '}
+                    <a href={cert.url} target="_blank" rel="noopener noreferrer">
+                      Verify Badge ↗<span class="visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  </>
+                )}
               </li>
             ))}
             {involvement.map((item) => (

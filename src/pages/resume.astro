@@ -193,6 +193,14 @@ const contactParts = [
                   <span class="harvard-text">
                     <strong>{cert.title}</strong> — {cert.issuer}
                     {cert.detail ? ` (${cert.detail})` : ''}
+                    {cert.url && (
+                      <>
+                        {' · '}
+                        <a href={cert.url} target="_blank" rel="noopener noreferrer">
+                          {cert.url.replace(/^https?:\/\/(www\.)?/, '')}
+                        </a>
+                      </>
+                    )}
                   </span>
                   <span class="harvard-entry__date">{cert.date}</span>
                 </div>

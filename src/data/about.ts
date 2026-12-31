@@ -77,6 +77,7 @@ export const TECH_ARSENAL: readonly ArsenalCategory[] = [
       { name: 'VS Code', color: '#0098FF' },
       { name: 'Visual Studio', color: '#9B6BFF' },
       { name: 'XAMPP', color: '#FB7A24' },
+      { name: 'AWS', color: '#FF9900' },
       { name: 'Vercel', color: '#E4E4E7' },
       { name: 'Hostinger', color: '#8C68FF' },
       { name: 'Ubuntu Linux', color: '#E95420' },
