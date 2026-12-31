@@ -3,6 +3,7 @@ export interface ResumeCertification {
   readonly issuer: string;
   readonly detail?: string;
   readonly date: string;
+  readonly sortDate: string;
   readonly url?: string;
 }
 
@@ -10,6 +11,7 @@ export interface ResumeInvolvement {
   readonly organization: string;
   readonly role: string;
   readonly date: string;
+  readonly sortDate: string;
 }
 
 export interface ResumeExtraSkillGroup {
@@ -72,6 +74,7 @@ export const RESUME_META = {
       issuer: 'AWS Academy',
       detail: 'Training Badge, 20 hours completed',
       date: 'December 14, 2026',
+      sortDate: '2026-12-14',
       url: 'https://www.credly.com/go/siNAiMJS',
     },
     {
@@ -79,12 +82,14 @@ export const RESUME_META = {
       issuer: 'ERP Fundamentals',
       detail: 'Foundational knowledge of enterprise resource planning and business management systems.',
       date: '2025',
+      sortDate: '2025-06-01',
     },
     {
       title: 'Java Fundamentals',
       issuer: 'Oracle Academy',
       detail: 'Award of Course Completion',
       date: 'June 19, 2024',
+      sortDate: '2024-06-19',
     },
   ] as readonly ResumeCertification[],
   involvement: [
@@ -92,11 +97,13 @@ export const RESUME_META = {
       organization: 'BYTES — STI College Fairview',
       role: 'Student Organization Member',
       date: '2025',
+      sortDate: '2025-05-01',
     },
     {
       organization: 'NSTP Tree Planting Activity — STI College Fairview',
       role: 'Volunteer',
       date: '2023',
+      sortDate: '2023-06-01',
     },
   ] as readonly ResumeInvolvement[],
 } as const;

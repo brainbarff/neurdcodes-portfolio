@@ -9,7 +9,33 @@ interface Props {
 }
 
 const { entries, certifications = [], involvement = [] } = Astro.props;
-const hasCreds = certifications.length > 0 || involvement.length > 0;
+
+interface CredentialRow {
+  readonly title: string;
+  readonly date: string;
+  readonly sortDate: string;
+  readonly body: string;
+  readonly url?: string;
+}
+
+// Unified reverse-chronological list: latest at top, oldest at bottom
+const credentialTimeline: CredentialRow[] = [
+  ...certifications.map((cert) => ({
+    title: cert.title,
+    date: cert.date,
+    sortDate: cert.sortDate,
+    body: `${cert.issuer}${cert.detail ? ` — ${cert.detail}` : ''}`,
+    url: cert.url,
+  })),
+  ...involvement.map((item) => ({
+    title: item.organization,
+    date: item.date,
+    sortDate: item.sortDate,
+    body: `${item.role}.`,
+  })),
+].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+
+const hasCreds = credentialTimeline.length > 0;
 ---
 
 <div class="edu-tabs" data-edu-tabs>
@@ -93,23 +119,17 @@ const hasCreds = certifications.length > 0 || involvement.length > 0;
           </h4>
           <p class="edu-tabs__period">2023 – 2026 · Verified credentials &amp; campus involvement</p>
           <ul class="edu-tabs__bullets">
-            {certifications.map((cert) => (
+            {credentialTimeline.map((item) => (
               <li>
-                <strong>{cert.title}</strong> ({cert.date}) — {cert.issuer}
-                {cert.detail ? `. ${cert.detail}` : ''}
-                {cert.url && (
+                <strong>{item.title}</strong> ({item.date}) — {item.body}
+                {item.url && (
                   <>
                     {' '}
-                    <a href={cert.url} target="_blank" rel="noopener noreferrer">
+                    <a href={item.url} target="_blank" rel="noopener noreferrer">
                       Verify Badge ↗<span class="visually-hidden"> (opens in a new tab)</span>
                     </a>
                   </>
                 )}
-              </li>
-            ))}
-            {involvement.map((item) => (
-              <li>
-                <strong>{item.organization}</strong> ({item.date}) — {item.role}.
               </li>
             ))}
           </ul>
